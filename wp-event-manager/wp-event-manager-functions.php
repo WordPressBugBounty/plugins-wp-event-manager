@@ -140,7 +140,7 @@ if(!function_exists('wpem_get_event_listings')) :
     if($args['cancelled']) {
         // Show Cancelled events 
         $query_args['meta_query'][] = array(
-            'key'     => '_event_cancelled',
+            'key'     => '_cancelled',
             'value'   => '1',
             'compare' => '=',
         );
@@ -149,11 +149,11 @@ if(!function_exists('wpem_get_event_listings')) :
         $query_args['meta_query'][] = array(
             'relation' => 'OR',
             array(
-                'key'     => '_event_cancelled',
+                'key'     => '_cancelled',
                 'compare' => 'NOT EXISTS', //  index use 
             ),
             array(
-                'key'     => '_event_cancelled',
+                'key'     => '_cancelled',
                 'value'   => '1',
                 'compare' => '!=',
             ),
@@ -866,8 +866,42 @@ function event_manager_user_can_post_event() {
 		if(event_manager_user_requires_account() && !event_manager_enable_registration()) {
 			$can_post = false;
 		}
+	} elseif(!wpem_user_role_can_submit()) {
+		// Role not selected in "Who Can Submit Events".
+		$can_post = false;
 	}
 	return apply_filters('event_manager_user_can_post_event', $can_post);
+}
+
+/**
+ * True if the logged-in user's role is allowed by the "Who Can Submit Events" setting
+ * (event_manager_allowed_submission_roles). Administrators are always allowed.
+ * Guests are not checked here: guest submission is controlled by the account settings.
+ *
+ * @since 3.4.3
+ * @return bool
+ */
+function wpem_user_role_can_submit() {
+	$can_submit = true;
+
+	if(is_user_logged_in()) {
+		// Fall back to all roles when the setting has never been saved.
+		$allowed_roles = get_option('event_manager_allowed_submission_roles', array_keys(wp_roles()->roles));
+
+		// The setting can be stored as a comma-separated string.
+		if(!is_array($allowed_roles)) {
+			$allowed_roles = array_filter(array_map('trim', explode(',', (string) $allowed_roles)));
+		}
+
+		$allowed_roles = array_map('strtolower', $allowed_roles);
+		$user_roles    = array_map('strtolower', (array) wp_get_current_user()->roles);
+
+		if(!in_array('administrator', $user_roles, true) && !array_intersect($allowed_roles, $user_roles)) {
+			$can_submit = false;
+		}
+	}
+
+	return apply_filters('wpem_user_role_can_submit', $can_submit);
 }
 
 /**
@@ -1483,6 +1517,12 @@ function wpem_get_event_expiry_date($event_id) {
 	$event_start_date = get_post_meta($event_id, '_event_start_date', true);
 	$event_end_date = get_post_meta($event_id, '_event_end_date', true);
 	$expiry_base_date = $event_end_date ? $event_end_date : $event_start_date;
+
+	// No event date saved yet (e.g. "Publish" in wp-admin runs the status hook before the dates are saved).
+	// Return empty so no 1970 date is stored; the expiry is calculated again once the dates are saved.
+	if(empty($expiry_base_date) || false === strtotime($expiry_base_date)) {
+		return '';
+	}
 
 	if($option==='event_end_date')	{
 		if($expiry_base_date)

@@ -11,6 +11,10 @@ if(!defined('ABSPATH')) {
 class WP_Event_Manager_Admin {
 	
 	public $settings_page;
+
+	private $book_call_url = 'https://mymeeting.zohobookings.com/WPEM-Team/?utm_source=wordpress_org&utm_medium=core_plugin&utm_campaign=plugin_onboarding&utm_content=dashboard_book_free_call#/WPEM-Team';
+
+	private $live_demo_url = 'https://demo.wp-eventmanager.com/?utm_source=wordpress_org&utm_medium=core_plugin&utm_campaign=plugin_onboarding&utm_content=dashboard_live_demo';
 	
 	/**
 	 * Constructor.
@@ -41,6 +45,26 @@ class WP_Event_Manager_Admin {
 			add_action('admin_notices', array($this, 'upgrade_database_notice'));
 		}
 		add_action('admin_notices', array($this, 'wpem_template_override_notice'));
+		// First activation welcome notification.
+		add_action('admin_notices', array($this, 'wpem_welcome_notice'));
+		// Display reusable Zoho form modal.
+		add_action('admin_footer', array($this, 'wpem_zoho_form_modal'));
+		// Display contextual help on All Events page.
+		add_action('admin_footer-edit.php', array($this, 'wpem_events_empty_state_help'));
+		// Display contextual help in Add New Event footer.
+		add_action('admin_footer-post-new.php', array($this, 'wpem_add_event_contextual_help'));
+		add_action('admin_footer-post.php', array($this, 'wpem_add_event_contextual_help'));
+		// Display contextual help on WP Event Manager Settings page.
+		add_action(
+			'admin_footer-event_listing_page_event-manager-settings',
+			array($this, 'wpem_settings_contextual_help')
+		);
+		// Display contextual help on Add-ons page.
+		add_action(
+			'admin_footer-event_listing_page_event-manager-addons',
+			array($this, 'wpem_addons_contextual_help')
+		);
+		add_action('wp_ajax_wpem_dismiss_welcome_notice', array($this, 'wpem_dismiss_welcome_notice'));
 
 		// Ajax
 		add_action('wp_ajax_wpem_upgrade_database', array($this, 'wpem_upgrade_database'));
@@ -103,6 +127,404 @@ class WP_Event_Manager_Admin {
 	}
 
 	/**
+ * Display first-activation welcome notification.
+ *
+ * @return void
+ */
+public function wpem_welcome_notice() {
+
+    if ( ! current_user_can('manage_options') ) {
+        return;
+    }
+
+    // Check whether the welcome notice was permanently dismissed.
+    if ( 'yes' === get_option('wpem_welcome_notice_dismissed', 'no') ) {
+        return;
+    }
+
+    $screen = get_current_screen();
+
+    if ( ! $screen ) {
+        return;
+    }
+
+    // Display only on Dashboard, Plugins and WP Event Manager pages.
+    $allowed_screens = array(
+        'dashboard',
+        'plugins',
+        'edit-event_listing',
+        'event_listing',
+    );
+
+    $is_wpem_page = (
+    'event_listing_page_wpem-help-getting-started' !== $screen->id
+    && (
+        in_array($screen->id, $allowed_screens, true)
+        || strpos($screen->id, 'event_listing_page_') === 0
+    )
+);
+
+    if ( ! $is_wpem_page ) {
+        return;
+    }
+    ?>
+
+    <div class="notice notice-info wpem-welcome-notice">
+
+        <button type="button" class="notice-dismiss wpem-welcome-dismiss">
+            <span class="screen-reader-text">
+                <?php esc_html_e('Dismiss this notice.', 'wp-event-manager'); ?>
+            </span>
+        </button>
+
+        <div class="wpem-welcome-content">
+
+            <div class="wpem-welcome-heading">
+                <h2>
+                    <?php esc_html_e('Welcome to WP Event Manager!', 'wp-event-manager'); ?>
+                </h2>
+
+                <p>
+                    <?php esc_html_e("Let's bring your events to life.", 'wp-event-manager'); ?>
+                </p>
+            </div>
+
+            <p>
+                <?php esc_html_e("Whether you're setting up your first event or building a complete event website, our team is here to help.", 'wp-event-manager'); ?>
+                <br>
+                <?php esc_html_e('Get personalised recommendations, speak directly with our team, or explore our live demo at your own pace.', 'wp-event-manager'); ?>
+            </p>
+
+            <div class="wpem-welcome-actions">
+
+                <button type="button" class="button button-primary wpem-open-zoho-form">
+                    <?php esc_html_e('Get Free Setup Guidance', 'wp-event-manager'); ?>
+                </button>
+
+                <a href="<?php echo esc_url($this->book_call_url); ?>"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="button button-secondary">
+                    <?php esc_html_e('Book a Free Call', 'wp-event-manager'); ?>
+                </a>
+
+                <a href="<?php echo esc_url($this->live_demo_url); ?>"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="button button-secondary">
+                    <?php esc_html_e('Explore Live Demo', 'wp-event-manager'); ?>
+                </a>
+
+            </div>
+			<!-- Zoho Registration Form Modal -->
+
+
+            <p class="wpem-welcome-footer">
+                <?php esc_html_e('Free assistance. No purchase required.', 'wp-event-manager'); ?>
+            </p>
+
+        </div>
+
+    </div>
+
+    <?php
+}
+
+/**
+ * Display contextual help on Settings page.
+ *
+ * @return void
+ */
+public function wpem_settings_contextual_help() {
+
+    if ( ! current_user_can('manage_options') ) {
+        return;
+    }
+    ?>
+
+    <div id="wpem-settings-help" class="wpem-settings-help">
+
+        <h3>
+            <?php esc_html_e('Need help configuring WP Event Manager?', 'wp-event-manager'); ?>
+        </h3>
+
+        <div class="wpem-help-actions">
+
+            <button type="button" class="button button-primary wpem-open-zoho-form">
+                <?php esc_html_e('Get Free Setup Guidance', 'wp-event-manager'); ?>
+            </button>
+
+            <a href="<?php echo esc_url($this->book_call_url); ?>"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="button button-secondary">
+                <?php esc_html_e('Book a Free Call', 'wp-event-manager'); ?>
+            </a>
+
+        </div>
+
+    </div>
+
+    <script type="text/javascript">
+    jQuery(document).ready(function($) {
+
+    var helpSection = $('#wpem-settings-help');
+    var settingsContent = $('.admin-setting-left');
+
+    if (helpSection.length && settingsContent.length) {
+        settingsContent.append(helpSection);
+        helpSection.show();
+    }
+
+});
+    </script>
+
+    <?php
+}
+
+
+/**
+ * Display contextual help on Add-ons page.
+ *
+ * @return void
+ */
+public function wpem_addons_contextual_help() {
+
+    if ( ! current_user_can('manage_options') ) {
+        return;
+    }
+    ?>
+
+    <div id="wpem-addons-help" class="wpem-addons-help" style="display:none;">
+
+        <h3>
+            <?php esc_html_e('Not sure which add-ons you need?', 'wp-event-manager'); ?>
+        </h3>
+
+        <div class="wpem-help-actions">
+
+            <a href="<?php echo esc_url($this->book_call_url); ?>"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="button button-primary">
+                <?php esc_html_e('Book a Free Call', 'wp-event-manager'); ?>
+            </a>
+
+            <a href="<?php echo esc_url($this->live_demo_url); ?>"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="button button-secondary">
+                <?php esc_html_e('Explore Live Demo', 'wp-event-manager'); ?>
+            </a>
+
+        </div>
+
+    </div>
+
+    <script type="text/javascript">
+    jQuery(document).ready(function($) {
+
+        var helpSection = $('#wpem-addons-help');
+var addonsGrid = $('#wpem-extensions .wpem-admin-addon-category-extensions ul.products.columns-4').first();
+
+if (helpSection.length && addonsGrid.length) {
+    addonsGrid.after(helpSection);
+    helpSection.show();
+}
+
+    });
+    </script>
+
+    <?php
+}
+
+
+/**
+ * Display contextual help link in event editor footer.
+ *
+ * @return void
+ */
+public function wpem_add_event_contextual_help() {
+
+    // Same capability as wpem_zoho_form_modal(), otherwise the button opens nothing.
+    if ( ! current_user_can('manage_options') ) {
+        return;
+    }
+
+    $screen = get_current_screen();
+
+    if (
+        ! $screen ||
+        'post' !== $screen->base ||
+        'event_listing' !== $screen->post_type
+    ) {
+        return;
+    }
+    ?>
+
+    <div class="wpem-event-footer-help">
+        <?php esc_html_e('Need help setting up your events?', 'wp-event-manager'); ?>
+
+        <button type="button" class="button-link wpem-open-zoho-form">
+            <?php esc_html_e('Get Free Setup Guidance', 'wp-event-manager'); ?>
+        </button>
+    </div>
+
+    <?php
+}
+
+/**
+ * Display reusable Zoho registration form modal.
+ *
+ * @return void
+ */
+public function wpem_zoho_form_modal() {
+
+    if ( ! current_user_can('manage_options') ) {
+        return;
+    }
+	$screen = get_current_screen();
+
+$allowed_screens = array(
+    'dashboard',
+    'plugins',
+    'edit-event_listing',
+    'event_listing',
+    'event_listing_page_event-manager-settings',
+    'event_listing_page_event-manager-addons',
+    'dashboard_page_event-manager-setup',
+    'event_listing_page_wpem-help-getting-started'
+);
+
+if ( ! $screen || ! in_array( $screen->id, $allowed_screens, true ) ) {
+    return;
+}
+
+    ?>
+    <div id="wpem-zoho-modal" class="wpem-zoho-modal" style="display:none;">
+
+        <div class="wpem-zoho-modal-overlay"></div>
+
+        <div class="wpem-zoho-modal-content" role="dialog" aria-modal="true" aria-labelledby="wpem-zoho-modal-title">
+
+            <button type="button" class="wpem-zoho-close" aria-label="<?php esc_attr_e('Close', 'wp-event-manager'); ?>">
+                &times;
+            </button>
+
+            <h2 id="wpem-zoho-modal-title">
+                <?php esc_html_e('Get Free Setup Guidance', 'wp-event-manager'); ?>
+            </h2>
+
+            <iframe
+                id="ziframe_830693"
+                aria-label="WP Event Manager Setup Guidance Form"
+                frameborder="0"
+                style="height:500px;width:100%;border:none;"
+                src="about:blank">
+            </iframe>
+
+        </div>
+
+    </div>
+    <?php
+}
+
+/**
+ * Display contextual help when no events exist.
+ *
+ * @return void
+ */
+public function wpem_events_empty_state_help() {
+
+    if ( ! current_user_can('manage_options') ) {
+        return;
+    }
+
+    $screen = get_current_screen();
+
+    if ( ! $screen || 'edit-event_listing' !== $screen->id ) {
+        return;
+    }
+
+    // Get event counts.
+    $event_counts = wp_count_posts('event_listing');
+
+    $total_events = 0;
+
+    foreach (array('publish', 'pending', 'draft', 'future', 'private') as $status) {
+        if (isset($event_counts->$status)) {
+            $total_events += (int) $event_counts->$status;
+        }
+    }
+
+    // Do not display help when events already exist.
+    if ($total_events > 0) {
+        return;
+    }
+    ?>
+
+    <div id="wpem-events-empty-help" class="wpem-help-card" style="display:none;">
+
+        <h2>
+            <?php esc_html_e('Need Help Getting Started?', 'wp-event-manager'); ?>
+        </h2>
+
+        <p>
+            <?php esc_html_e('Our team can help you set up your event website based on your requirements.', 'wp-event-manager'); ?>
+        </p>
+
+        <div class="wpem-help-actions">
+
+            <button type="button" class="button button-primary wpem-open-zoho-form">
+                <?php esc_html_e('Get Free Setup Guidance', 'wp-event-manager'); ?>
+            </button>
+
+            <a href="<?php echo esc_url($this->live_demo_url); ?>"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="button button-secondary">
+                <?php esc_html_e('Explore Live Demo', 'wp-event-manager'); ?>
+            </a>
+
+        </div>
+
+    </div>
+
+    <script type="text/javascript">
+    jQuery(document).ready(function($) {
+
+        var helpCard = $('#wpem-events-empty-help');
+        var eventsList = $('#posts-filter');
+
+        if (helpCard.length && eventsList.length) {
+            eventsList.after(helpCard);
+            helpCard.show();
+        }
+
+    });
+    </script>
+
+    <?php
+}
+
+/**
+ * Permanently dismiss the welcome notification.
+ *
+ * @return void
+ */
+public function wpem_dismiss_welcome_notice() {
+
+    check_ajax_referer('wpem_welcome_notice_nonce', 'nonce');
+
+    if ( ! current_user_can('manage_options') ) {
+        wp_send_json_error();
+    }
+
+    update_option('wpem_welcome_notice_dismissed', 'yes');
+
+    wp_send_json_success();
+}
+	/**
 	 * Dismiss the template override notice for 10 days for the current user.
 	 *
 	 * @return void
@@ -139,6 +561,37 @@ class WP_Event_Manager_Admin {
 
 		global $wp_scripts;
 		$screen = get_current_screen();
+		// Load welcome notification styles on relevant admin pages.
+if (
+    $screen &&
+    (
+        in_array($screen->id, array('dashboard', 'plugins', 'edit-event_listing', 'event_listing','event_listing_page_event-manager-settings','event_listing_page_event-manager-addons','dashboard_page_event-manager-setup'), true)
+        || strpos($screen->id, 'event_listing_page_') === 0
+    )
+) {
+    wp_enqueue_style(
+        'wpem-welcome-notice',
+        EVENT_MANAGER_PLUGIN_URL . '/assets/css/wpem-welcome.min.css',
+        array(),
+        EVENT_MANAGER_VERSION
+    );
+	wp_enqueue_script(
+    'wpem-welcome-notice',
+    EVENT_MANAGER_PLUGIN_URL . '/assets/js/wpem-welcome.min.js',
+    array('jquery'),
+    EVENT_MANAGER_VERSION,
+    true
+);
+
+wp_localize_script(
+    'wpem-welcome-notice',
+    'wpemWelcome',
+    array(
+        'ajax_url' => admin_url('admin-ajax.php'),
+        'nonce'    => wp_create_nonce('wpem_welcome_notice_nonce'),
+    )
+);
+}
 		if(in_array($screen->id, apply_filters('event_manager_admin_screen_ids', array('edit-event_listing', 'event_listing', 'event_listing_page_event-manager-settings', 'event_listing_page_event-manager-addons', 'event_listing_page_event-manager-upgrade-database', 'edit-event_organizer', 'event_organizer', 'edit-event_venue', 'event_venue', 'event_listing_page_event-manager-shortcodes', 'event_listing_page_event-manager-form-editor','event_registration_page_event-registrations-settings','event_zoom_page_event-manager-zoom-settings')))) {
 
 			// Main backend style - only enqueue on plugin pages
@@ -241,6 +694,15 @@ class WP_Event_Manager_Admin {
 		if(apply_filters('event_manager_show_addons_page', true)) {
 			add_submenu_page('edit.php?post_type=event_listing', __('WP Event Manager Add-ons', 'wp-event-manager'), __('Add-ons', 'wp-event-manager'), 'manage_options', 'event-manager-addons', array($this, 'addons_page'));
 		}
+		// Help & Getting Started page.
+add_submenu_page(
+    'edit.php?post_type=event_listing',
+    __('Help & Getting Started', 'wp-event-manager'),
+    __('Help & Getting Started', 'wp-event-manager'),
+    'manage_options',
+    'wpem-help-getting-started',
+    array($this, 'help_getting_started_page')
+);
 	}
 
 	/**
@@ -409,6 +871,72 @@ A prior Backup does no harm before updating the plugin!',
 		$addons = include 'wp-event-manager-addons.php';
 		$addons->output();
 	}
+
+	/**
+ * Display Help & Getting Started page.
+ *
+ * @return void
+ */
+
+/**
+ * Display Help & Getting Started page.
+ *
+ * @return void
+ */
+public function help_getting_started_page() {
+    ?>
+    <div class="wrap wp_event_manager wpem-help-page">
+
+        <h1>
+            <?php esc_html_e('Help & Getting Started', 'wp-event-manager'); ?>
+        </h1>
+
+        <p>
+            <?php esc_html_e('Need help setting up your event website? Our team is here to help you.', 'wp-event-manager'); ?>
+        </p>
+
+        <div class="wpem-help-card">
+
+            <h2>
+                <?php esc_html_e('Need Help with WP Event Manager?', 'wp-event-manager'); ?>
+            </h2>
+
+            <p>
+                <?php esc_html_e('Whether you are setting up your first event or configuring your event website, our team is here to help.', 'wp-event-manager'); ?>
+            </p>
+
+            <p>
+                <?php esc_html_e('Get personalised recommendations, speak directly with our team, or explore our live demo.', 'wp-event-manager'); ?>
+            </p>
+
+            <div class="wpem-help-actions">
+
+                <button type="button" class="button button-primary wpem-open-zoho-form">
+                    <?php esc_html_e('Get Free Setup Guidance', 'wp-event-manager'); ?>
+                </button>
+
+                <a href="<?php echo esc_url($this->book_call_url); ?>"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="button button-secondary">
+                    <?php esc_html_e('Book a Free Call', 'wp-event-manager'); ?>
+                </a>
+
+                <a href="<?php echo esc_url($this->live_demo_url); ?>"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="button button-secondary">
+                    <?php esc_html_e('Explore Live Demo', 'wp-event-manager'); ?>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+    <?php
+}
+
 
 	/**
 	 * Output shortcode page.

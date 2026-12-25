@@ -122,7 +122,7 @@ $event = $post; ?>
                                     'loading'         => true,
                                     'referrerpolicy'  => true,
                                 );
-                                echo wp_kses(do_blocks(apply_filters('wpem_the_content',$event->post_content)),$wpem_allowed_tag);
+                                if(post_password_required($event)){ echo get_the_password_form($event); } else { echo wp_kses(do_blocks(apply_filters('wpem_the_content',$event->post_content)),$wpem_allowed_tag); }
                                 do_action('single_event_overview_end'); ?>
                             </div>
                             <!-- Event description section end-->

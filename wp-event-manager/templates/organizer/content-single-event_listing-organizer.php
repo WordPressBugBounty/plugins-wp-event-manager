@@ -74,7 +74,7 @@ if (wpem_has_event_organizer_ids()) : ?>
                                                 <?php
                                                 if(!in_array('organizer_description', $wpem_field_to_hide)) {
                                                     $wpem_organizer_content = get_post( $wpem_organizer_id );
-                                                    $wpem_content = apply_filters('wpem_the_content',$wpem_organizer_content->post_content);
+                                                    if(post_password_required($wpem_organizer_content)){ echo get_the_password_form($wpem_organizer_content); $wpem_content = ''; } else { $wpem_content = apply_filters('wpem_the_content',$wpem_organizer_content->post_content); }
                                                     if(!empty($wpem_content)){
                                                         echo wp_kses_post($wpem_content);
                                                     }

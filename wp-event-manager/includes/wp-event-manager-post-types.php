@@ -81,6 +81,8 @@ class WP_Event_Manager_Post_Types {
  
         // View count action
         add_action('wpem_set_single_listing_view_count', array($this, 'wpem_set_single_listing_view_count'));
+        // Count the view before any output, so the view cookie can be sent with the headers.
+        add_action('template_redirect', array($this, 'wpem_maybe_set_single_listing_view_count'));
 
         // Admin notices.
         add_filter('bulk_post_updated_messages', array($this, 'bulk_post_updated_messages'), 10, 2);
@@ -1022,8 +1024,22 @@ class WP_Event_Manager_Post_Types {
 	}
 
 	/**
+	 * Count the view of a single event page early, before headers are sent.
+	 *
+	 * The template action 'wpem_set_single_listing_view_count' runs after the
+	 * page header is printed, when the view cookie can no longer be set.
+	 *
+	 * @since 3.4.3
+	 */
+	public function wpem_maybe_set_single_listing_view_count() {
+		if ( is_singular( 'event_listing' ) ) {
+			$this->wpem_set_single_listing_view_count( null );
+		}
+	}
+
+	/**
 	* Set post view on the single listing page.
-	* @param  array $post	 
+	* @param  array $post
 	*/
 	function wpem_set_single_listing_view_count($post) {     
 		global $post; 
@@ -1045,28 +1061,33 @@ class WP_Event_Manager_Post_Types {
 	 * @param  int $post_id	 
 	*/
 	public function set_post_views($post_id) {
+		static $counted_posts = array();
+
+		$post_id = absint( $post_id );
+		// Count each event only once per request (early hook and template hook both call this).
+		if ( ! $post_id || isset( $counted_posts[ $post_id ] ) ) {
+			return;
+		}
+		$counted_posts[ $post_id ] = true;
+
 		$count_key = '_view_count';
 		$count     = get_post_meta( $post_id, $count_key, true );
 
 		// Use a cookie to track viewed posts per visitor instead of PHP sessions.
-		$cookie_name   = 'wpem_viewed_posts';
-		$viewed_posts  = array();
-		$raw_cookie    = isset( $_COOKIE[ $cookie_name ] ) ? sanitize_key( wp_unslash( $_COOKIE[ $cookie_name ] ) ) : '';
-		if ( $raw_cookie ) {
-			$decoded = json_decode( $raw_cookie, true );
-			if ( is_array( $decoded ) ) {
-				$viewed_posts = array_map( 'intval', $decoded );
-			}
-		}
+		// The cookie holds a comma-separated list of event IDs; the old JSON format ("[12,34]") is still read.
+		$cookie_name  = 'wpem_viewed_posts';
+		$raw_cookie   = isset( $_COOKIE[ $cookie_name ] ) ? sanitize_text_field( wp_unslash( $_COOKIE[ $cookie_name ] ) ) : '';
+		$viewed_posts = array_values( array_filter( array_map( 'absint', explode( ',', trim( $raw_cookie, '[] ' ) ) ) ) );
 
-		if ( ! in_array( (int) $post_id, $viewed_posts, true ) ) {
+		if ( ! in_array( $post_id, $viewed_posts, true ) ) {
 			$count = ( '' === $count || null === $count ) ? 0 : (int) $count;
 			$count++;
 
 			update_post_meta( $post_id, $count_key, sanitize_text_field( $count ) );
 
-			$viewed_posts[] = (int) $post_id;
-			$cookie_value   = wp_json_encode( $viewed_posts );
+			$viewed_posts[] = $post_id;
+			// Keep the cookie small: remember the 50 most recently viewed events.
+			$cookie_value = implode( ',', array_slice( array_unique( $viewed_posts ), -50 ) );
 
 			if ( ! headers_sent() ) {
 				setcookie( $cookie_name, $cookie_value, time() + DAY_IN_SECONDS * 30, COOKIEPATH, COOKIE_DOMAIN, is_ssl(), true );

@@ -80,6 +80,7 @@ $wpem_options = array(
 		'event_manager_organizer_dashboard_page_id',
 		'event_manager_paid_listings_flow',
 		'event_manager_rating_showcase_admin_notices_dismiss',
+		'wpem_welcome_notice_dismissed',
 		'event_manager_submit_event_form_fields',
 		'event_manager_submit_organizer_form_fields',
 		'event_manager_submit_organizer_form_page_id',

@@ -853,8 +853,6 @@ class WPEM_Event_Manager_Form_Submit_Event extends WP_Event_Manager_Form
 			// Now field editor function will return all the fields 
 			// Get merged fields from db and default fields.
 			$this->wpem_merge_with_custom_fields('frontend');
-			// Get posted values
-			$values = $this->get_posted_fields();
 
 			// Verify nonce before processing form submission
 			if (!empty($_POST) && (empty($_POST['_wpnonce']) || !wp_verify_nonce(sanitize_key(wp_unslash($_POST['_wpnonce'])), 'edit-event_' . $this->event_id))) {
@@ -864,6 +862,13 @@ class WPEM_Event_Manager_Form_Submit_Event extends WP_Event_Manager_Form
 			if (empty($_POST['submit_event'])) {
 				return;
 			}
+			// "Who Can Submit Events": refuse excluded roles on the server too.
+			if (!wpem_user_role_can_submit()) {
+				throw new Exception(__('You do not have permission to perform this action.', 'wp-event-manager'));
+			}
+			// Get posted values only after the checks: this also stores uploaded files.
+			$values = $this->get_posted_fields();
+
 			// Validate required
 			if (is_wp_error(($return = $this->validate_fields($values)))) {
 				throw new Exception($return->get_error_message());
@@ -915,9 +920,9 @@ class WPEM_Event_Manager_Form_Submit_Event extends WP_Event_Manager_Form
 				throw new Exception(__('You must be signed in to post a new listing.', 'wp-event-manager'));
 			}
 
-			$event_title = html_entity_decode($values['event']['event_title']);
+			// Already plain text from sanitize_text_field(); decoding then stripping tags would delete "<3 friends".
+			$event_title = $values['event']['event_title'];
 			$event_description = html_entity_decode($values['event']['event_description']);
-			$event_title = wp_strip_all_tags($event_title);
 
 			$this->save_event($event_title, $event_description, $this->event_id ? '' : 'preview', $values);
 
@@ -1007,6 +1012,7 @@ class WPEM_Event_Manager_Form_Submit_Event extends WP_Event_Manager_Form
 	 */
 	protected function create_attachment($attachment_url)
 	{
+		
 		include_once(ABSPATH . 'wp-admin/includes/image.php');
 		include_once(ABSPATH . 'wp-admin/includes/media.php');
 
@@ -1020,11 +1026,34 @@ class WPEM_Event_Manager_Form_Submit_Event extends WP_Event_Manager_Form
 		if (false !== strpos($attachment_url_parts['path'], '../')) {
 			return 0;
 		}
-		$attachment_url = sprintf('%s://%s%s', $attachment_url_parts['scheme'], $attachment_url_parts['host'], $attachment_url_parts['path']);
-		$attachment_url = str_replace(array($upload_dir['baseurl'], WP_CONTENT_URL, site_url('/')), array($upload_dir['basedir'], WP_CONTENT_DIR, ABSPATH), $attachment_url);
-		if (empty($attachment_url) || !is_string($attachment_url)) {
-			return 0;
-		}
+		// $attachment_url = sprintf('%s://%s%s', $attachment_url_parts['scheme'], $attachment_url_parts['host'], $attachment_url_parts['path']);
+		// $attachment_url = str_replace(array($upload_dir['baseurl'], WP_CONTENT_URL, site_url('/')), array($upload_dir['basedir'], WP_CONTENT_DIR, ABSPATH), $attachment_url);
+		// if (empty($attachment_url) || !is_string($attachment_url)) {
+		// 	return 0;
+		// }
+
+		// FIX 1: allow only same site url
+    $allowed_hosts = array_filter(array(
+        wp_parse_url(home_url(), PHP_URL_HOST),
+        wp_parse_url(site_url(), PHP_URL_HOST),
+        wp_parse_url($upload_dir['baseurl'], PHP_URL_HOST),
+        wp_parse_url(WP_CONTENT_URL, PHP_URL_HOST),
+    ));
+    $allowed_hosts = apply_filters('wpem_allowed_attachment_hosts', $allowed_hosts);
+    if (empty($attachment_url_parts['host']) || !in_array(strtolower($attachment_url_parts['host']), array_map('strtolower', $allowed_hosts), true)) {
+        return 0;
+    }
+
+    $attachment_url = sprintf('%s://%s%s', $attachment_url_parts['scheme'], $attachment_url_parts['host'], $attachment_url_parts['path']);
+    $attachment_url = str_replace(array($upload_dir['baseurl'], WP_CONTENT_URL, site_url('/')), array($upload_dir['basedir'], WP_CONTENT_DIR, ABSPATH), $attachment_url);
+    if (empty($attachment_url) || !is_string($attachment_url)) {
+        return 0;
+    }
+
+    // FIX 2: after str_replace still url and no local path then reject
+    if (preg_match('#^https?://#i', $attachment_url)) {
+        return 0;
+    }
 
 		$attachment = array(
 			'post_title' => sanitize_text_field(get_the_title($this->event_id)),

@@ -38,10 +38,12 @@ var Common = function () {
                 jQuery('#submit-venue-form').css('pointer-events', 'none');
             });
 
-        	jQuery(".wpem-modal-close").click(function(){
-        	  jQuery('body').removeClass("wpem-modal-open");
-        	  jQuery('.wpem-modal').removeClass("wpem-modal-open");
-        	});
+        	jQuery(".wpem-modal-close").click(function(event){
+                event.preventDefault();
+
+                jQuery('body').removeClass("wpem-modal-open");
+                jQuery('.wpem-modal').removeClass("wpem-modal-open");
+            });
 
             if (jQuery(".wpem-listing-accordion").length > 0) {
                 jQuery(".wpem-listing-accordion").click(function(){

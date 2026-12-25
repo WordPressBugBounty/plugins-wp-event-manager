@@ -130,6 +130,7 @@ class WP_Event_Manager_Setup {
 	public function output() {
 		$step = !empty($_GET['step']) ? absint($_GET['step']) : 1;
 		$wpem_url = esc_url(get_option('wp_event_manager_store_url'));
+		$wpem_shortcodes_url = 'https://support.wp-eventmanager.com/portal/en/kb/products/shortcodes?utm_source=wordpress_org&utm_medium=core_plugin&utm_campaign=plugin_onboarding&utm_content=setup_pages_shortcodes';
 		if(3 === $step && !empty($_POST)) {
 			if(!isset($_REQUEST['setup_wizard']) || false == wp_verify_nonce(sanitize_text_field(wp_unslash($_REQUEST['setup_wizard'])), 'step_3')) {
 				wp_die(esc_attr__('Error in nonce. Try again.', 'wp-event-manager'));
@@ -180,7 +181,7 @@ class WP_Event_Manager_Setup {
 						<p><?php esc_attr_e('Thank you for trusting WP Event Manager to manage your upcoming events. Now you can effortlessly manage unlimited online and offline events independently.', 'wp-event-manager'); ?></p>
 						<p><?php
 							// translators: %1$s and %2$s wrap "documentation" in a hyperlink to the support page.
-							printf(esc_attr__('If you want to avoid the Setup wizard and want to creates pages manually, you can refer to the %1$sdocumentation%2$s for support.', 'wp-event-manager'), '<a href="'.esc_url($wpem_url).'help-center/">', '</a>'); 
+							printf(esc_attr__('If you want to avoid the Setup wizard and want to creates pages manually, you can refer to the %1$sdocumentation%2$s for support.', 'wp-event-manager'), '<a target="_blank" href="https://support.wp-eventmanager.com/portal/en/home?utm_source=wordpress_org&utm_medium=core_plugin&utm_campaign=plugin_onboarding&utm_content=setup_intro_documentation">', '</a>'); 
 						?></p>
 					</div>
 					<p class="submit">
@@ -192,7 +193,7 @@ class WP_Event_Manager_Setup {
 					<h3><?php esc_attr_e('Page Setup', 'wp-event-manager'); ?></h3>
 					<p><?php 
 						// translators: %1$s is the opening tag for shortcodes documentation link; %2$s is the closing tag for that link; %3$s is the opening tag for pages documentation link; %4$s is the opening tag for event shortcodes documentation link. 
-						printf(esc_html('The WP Event Manager includes %1$sshortcodes%2$s which can be used to output content within your %3$spages%2$s. These can be generated directly as mentioned below. Check the shortcode documentation for more information on event %4$sshortcodes%2$s.', 'wp-event-manager'), '<a href="'.esc_url($wpem_url).'knowledge-base/" title="What is a shortcode?" target="_blank" class="help-page-link">', '</a>', '<a href="https://wordpress.org/support/article/pages/" target="_blank" class="help-page-link">', '<a href="'.esc_url($wpem_url).'knowledge-base/" target="_blank" class="help-page-link">'); 
+						printf(esc_html('The WP Event Manager includes %1$sshortcodes%2$s which can be used to output content within your %3$spages%2$s. These can be generated directly as mentioned below. Check the shortcode documentation for more information on event %4$sshortcodes%2$s.', 'wp-event-manager'), '<a href="'.esc_url($wpem_shortcodes_url).'" title="What is a shortcode?" target="_blank" class="help-page-link">', '</a>', '<a href="https://wordpress.org/documentation/article/create-pages/" target="_blank" class="help-page-link">', '<a href="'.esc_url($wpem_shortcodes_url).'" target="_blank" class="help-page-link">'); 
 					?></p>
 					<form action="<?php echo esc_url(add_query_arg('step', 3)); ?>" method="post">
 						<?php wp_nonce_field('step_3', 'setup_wizard'); ?>
@@ -334,7 +335,7 @@ class WP_Event_Manager_Setup {
 									<div class="wpem-setup-help-center-block-content">
 										<div class="wpem-setup-help-center-block-heading"><?php esc_attr_e('Knowledge Base', 'wp-event-manager'); ?></div>
 										<div class="wpem-setup-help-center-block-desc"><?php esc_attr_e('Solve your queries by browsing our documentation.', 'wp-event-manager'); ?></div>
-										<a href="<?php echo esc_url($wpem_url);?>knowledge-base" target="_blank" class="wpem-setup-help-center-block-link"><span class="wpem-setup-help-center-box-target-text"><?php esc_attr_e('Browse More', 'wp-event-manager'); ?> »</span></a>
+										<a href="https://support.wp-eventmanager.com/portal/en/kb/products/addons?utm_source=wordpress_org&utm_medium=core_plugin&utm_campaign=plugin_onboarding&utm_content=setup_done_knowledge_base" target="_blank" class="wpem-setup-help-center-block-link"><span class="wpem-setup-help-center-box-target-text"><?php esc_attr_e('Browse More', 'wp-event-manager'); ?> »</span></a>
 									</div>
 								</div>
 								<div class="wpem-setup-help-center-block">
@@ -344,7 +345,7 @@ class WP_Event_Manager_Setup {
 									<div class="wpem-setup-help-center-block-content">
 										<div class="wpem-setup-help-center-block-heading"><?php esc_attr_e('FAQs', 'wp-event-manager'); ?></div>
 										<div class="wpem-setup-help-center-block-desc"><?php esc_attr_e('Explore through the frequently asked questions.', 'wp-event-manager'); ?></div>
-										<a href="<?php echo esc_url($wpem_url);?>faqs" target="_blank" class="wpem-setup-help-center-block-link"><span class="wpem-setup-help-center-box-target-text"><?php esc_attr_e('Get Answers', 'wp-event-manager'); ?> »</span></a>
+										<a href="https://support.wp-eventmanager.com/portal/en/kb/faqs?utm_source=wordpress_org&utm_medium=core_plugin&utm_campaign=plugin_onboarding&utm_content=setup_done_faqs" target="_blank" class="wpem-setup-help-center-block-link"><span class="wpem-setup-help-center-box-target-text"><?php esc_attr_e('Get Answers', 'wp-event-manager'); ?> »</span></a>
 									</div>
 								</div>
 								<div class="wpem-setup-help-center-block">
@@ -354,7 +355,7 @@ class WP_Event_Manager_Setup {
 									<div class="wpem-setup-help-center-block-content">
 										<div class="wpem-setup-help-center-block-heading"><?php esc_attr_e('Video Tutorials', 'wp-event-manager'); ?></div>
 										<div class="wpem-setup-help-center-block-desc"><?php esc_attr_e('Learn different skills by examining attractive video tutorials.', 'wp-event-manager'); ?></div>
-										<a href="https://www.youtube.com/channel/UCnfYxg-fegS_n9MaPNU61bg" target="_blank" class="wpem-setup-help-center-block-link"><span class="wpem-setup-help-center-box-target-text"><?php esc_attr_e('Watch all', 'wp-event-manager'); ?> »</span></a>
+										<a href="https://www.youtube.com/@WPEventManager?utm_source=wordpress_org&utm_medium=core_plugin&utm_campaign=plugin_onboarding&utm_content=setup_done_tutorials" target="_blank" class="wpem-setup-help-center-block-link"><span class="wpem-setup-help-center-box-target-text"><?php esc_attr_e('Watch all', 'wp-event-manager'); ?> »</span></a>
 									</div>
 								</div>
 							</div>
@@ -364,9 +365,9 @@ class WP_Event_Manager_Setup {
 											<span class="wpem-setup-help-center-support-icon"></span>
 										</div>
 										<div class="wpem-setup-help-center-block-content">
-											<div class="wpem-setup-help-center-block-heading"><?php esc_attr_e('Add ons Support', 'wp-event-manager'); ?></div>
-											<div class="wpem-setup-help-center-block-desc"><?php esc_attr_e('Get support for all the Add ons related queries with our experienced/ talented support team.', 'wp-event-manager'); ?></div>
-											<a href="https://support.wp-eventmanager.com/" target="_blank" class="wpem-setup-help-center-block-link"><span class="wpem-setup-help-center-box-target-text"><?php esc_attr_e('Get Add ons Support', 'wp-event-manager'); ?> »</span></a>
+											<div class="wpem-setup-help-center-block-heading"><?php esc_attr_e('Do More with WP Event Manager', 'wp-event-manager'); ?></div>
+											<div class="wpem-setup-help-center-block-desc"><?php esc_attr_e('Extend your event website with powerful add-ons for ticket sales, attendee registrations, event calendars, QR code check-ins and more.', 'wp-event-manager'); ?></div>
+											<a href="https://wp-eventmanager.com/plugins/?utm_source=wordpress_org&utm_medium=core_plugin&utm_campaign=plugin_onboarding&utm_content=setup_done_explore_addons" target="_blank" class="wpem-setup-help-center-block-link"><span class="wpem-setup-help-center-box-target-text"><?php esc_attr_e('Explore Add-ons', 'wp-event-manager'); ?> »</span></a>
 										</div>
 									</div>
 								</div>

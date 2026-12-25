@@ -53,7 +53,7 @@ if (wpem_has_event_venue_ids($event_id) && !wpem_is_event_online($event_id)) :
                             </div>
                             <!-- Venue description-->
                             <div class="wpem-venue-description"><?php 
-                                $wpem_content = apply_filters('wpem_the_content',$wpem_venue->post_content);
+                                if(post_password_required($wpem_venue)){ echo get_the_password_form($wpem_venue); $wpem_content = ''; } else { $wpem_content = apply_filters('wpem_the_content',$wpem_venue->post_content); }
                                 if(!empty($wpem_content)){
                                 echo wp_kses_post( $wpem_content );}?>
                             </div>

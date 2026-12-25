@@ -1,12 +1,12 @@
-=== WP Event Manager – Events Calendar, Registrations, Sell Tickets with WooCommerce ===
+=== WP Event Manager - WordPress Event Management Plugin ===
 
 Contributors: wpeventmanager,ashokdudhat
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=55FRYATTFLA5N
 Tags: calendar, event, events, organizer, tickets
 Requires at least: 6.5
-Tested up to: 7.1
-Stable Tag: 3.4.2
-Requires PHP: 7.6
+Tested up to: 7.2
+Stable Tag: 3.4.3
+Requires PHP: 7.4
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -14,220 +14,154 @@ Lightweight, scalable and full-featured event listings & management plugin for m
 
 == Description ==
 
-WP Event Manager brings you a feature-packed event management plugin that helps you create event listings and manage them all from your WordPress events site effortlessly. It is the ultimate solution for all types of events including in-person, virtual, and hybrid. 
+WP Event Manager turns any WordPress website into an events hub, and getting started costs nothing. You can publish events on your own website, and add an events calendar, registrations and WooCommerce ticket sales when you need them, and we don't charge commission on ticket sales. The free version already includes everything needed to create, list, and manage events. Paid add-ons cover the rest when you need it, such as recurring dates, QR check-in at the door, and Zoom for online and hybrid events. Some organizers use it as an event booking system for one weekly meetup, and others for conferences that run over several days.
 
-The superior events plugin users can easily **[Create an Event](https://wp-eventmanager.com/knowledge-base/adding-your-first-event/)**, manage **[Event listing](https://wp-eventmanager.com/knowledge-base/the-event-listings/
-)**, add an events **[Calendar](https://wp-eventmanager.com/product/wp-event-manager-calendar/)**, Automate marketing, conduct automated **[Recurring events](https://wp-eventmanager.com/product/wp-event-manager-recurring-events/)**,  manage event **[Registrations](https://wp-eventmanager.com/product/wp-event-manager-registrations/)**, and **[Sell Tickets](https://wp-eventmanager.com/product/wp-event-manager-sell-tickets/)** with **[QR code](https://wp-eventmanager.com/knowledge-base/organizer-app/)**,through their WordPress website. The plugin also offers an **[Organizer App](https://wp-eventmanager.com/product/organizer-app/)** that allows organizers to track all their events along with check-ins and check-outs with their mobiles. 
+[Live Demo](https://demo.wp-eventmanager.com) | [Documentation](https://support.wp-eventmanager.com/portal/en/kb) | [Add-ons](https://wp-eventmanager.com/plugins/) | [Pricing](https://wp-eventmanager.com/pricing/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=listing)
 
-Now managing events online has become easy and convenient for everyone including event planners with  WP Event Manager(WPEM) as it does not require any coding expertise. The All-In-One events plugin is everything that you need to manage your event listings on your events website.
+== How WP Event Manager Makes Event Planning on WordPress Easier ==
 
-Besides excellent event plugins, the brand also offers a set of **WordPress event themes that are responsive, compatible with WooCommerce, and SEO-friendly.**
+* **No commission:** Ticket buyers pay you directly. Your payment gateway’s fee is the only cost
+* **Your own website:** Events, checkout, and attendees stay on your domain and in your theme
+* **All event types:** In-person, online, and hybrid events in one WordPress dashboard
+* **Pay for what you use:** The base plugin costs nothing, and ticketing, Zoom and other add-ons are optional extras you add later
+* **Any language:** 35 translations in 23 languages, with right-to-left support for languages like Arabic
 
-== 💼 Who Can Use WP Event Manager? ==
+If you're comparing plugins to find the best event manager plugin for WordPress, WP Event Manager was named Best Event Management Plugin for WordPress at the International Business Conclave 2024. It came second among booking and appointment plugins at the Monster Awards 2022 and won Bronze at the WP Awards 2023.
 
-WP Event Manager is an easy-to-use, beginner-friendly events plugin that offers a coding-free solution to the users making it a suitable choice for people from different professional backgrounds including: 
+"The WP Event Manager plugin features a lightweight interface and a beautiful user experience." [Kinsta](https://kinsta.com/blog/wordpress-events-plugin/)
 
- 📣 Event organizers 
- 💼 Business owners 
- 👨🏻‍🏫 Teachers 
- 💪 Fitness trainers 
- 🎸 Music trainers 
- ▶️ Virtual event organizers
- 🩺 Doctors and more. 🙌
+"I was very impressed how fast and easy it was to set up the plugin." [WP Mayor](https://wpmayor.com/wp-event-manager-review/)
 
-**Meet the most user-friendly event management plugin for WordPress: WP Event Manager**
+== Who Is It For: Event Organizers, Agencies, Businesses, and Communities ==
 
-WP Event Manager offers more than **[37 Premium Event Plugins](https://wp-eventmanager.com/plugins/)** and each of them is developed to fulfill different event management requirements including, **[Event Calendar](https://wp-eventmanager.com/product/wp-event-manager-calendar/), [Sell Tickets](https://wp-eventmanager.com/product/wp-event-manager-sell-tickets/), [Event Registrations](https://wp-eventmanager.com/product/wp-event-manager-registrations/), [Recurring Events](https://wp-eventmanager.com/product/wp-event-manager-recurring-events/), [Event Countdown](https://wp-eventmanager.com/product/event-countdown/) and more.**
+* **Event professionals:** Organizers of conferences and summits sell paid tickets, publish speaker profiles and the session schedule, then scan people in on the day
+* **Developers and agencies:** Client sites get built on the REST API, with custom fields and templates overridden in the theme
+* **Small businesses:** Yoga studios, cooking schools, and similar set up weekly classes once as recurring events and take bookings online
+* **Community organizations:** Towns, clubs, and local groups run a free events calendar where organizers post their own events
 
-== 🗓️ Create interactive events ==
+== Core Features: Create and Manage Events for Free ==
 
-  **📅 Create multiple events**: Get the ultimate freedom to create as many events as you want on your WordPress events website.  
-  **👀 Choose your preferred view**: Display your events in box view or list view to maximize your events exposure.  
-  **🔎 Make event search easy**: Let visitors search events quickly using multiple event filters.
+The free event management plugin covers the basics of an events website, and you won't need to write code:
 
-== 👏 Empower Your Events With Robust Features ==
+* **Event listings** in box or list view, sorted by category and event type
+* **Front-end submission** so organizers can post events without access to wp-admin
+* **Search and filters** by keyword, location, and category
+* **Organizer and venue pages** for each host and location
+* **Event dashboard** where organizers edit their own events
+* **Field editor** for the submission form
+* **Page builder support** for the block editor and Elementor, with a layout that works on phones
 
-  **🤝 [WooCommerce compatibility](https://wp-eventmanager.com/knowledge-base/sell-tickets/)**: Get WooCommerce compatibility to sell your event tickets with ease and security. 
+== Premium Add-ons to Grow Your Events ==
 
-  **🎪 [Frontend event submission form](https://wp-eventmanager.com/knowledge-base/the-event-submission-form/)**: Allow event organizers to post events on your website by filling up the frontend event submission form.
+The [premium add-ons](https://wp-eventmanager.com/plugins/) fall into four categories: features, ticket selling, marketing, and virtual events. Buy them singly or buy a few in one of four bundles.
 
-== ✨ Discover the key features of WP Event Manager ==
+= Event Calendar Plugin: List All Events, Recurring Dates =
 
-  **😎 Easy to use**: Anyone who wants to create and manage events on their event website can use it as no coding expertise is needed. 
+* [Calendar](https://wp-eventmanager.com/product/wp-event-manager-calendar/): Your events laid out by date, on a page or in the sidebar
+* [Recurring Events](https://wp-eventmanager.com/product/wp-event-manager-recurring-events/): Classes repeat daily, weekly, or monthly without re-entry
+* [iCal](https://wp-eventmanager.com/product/wp-event-manager-ical/): Attendees save events to Google Calendar or Outlook
+* [Event Countdown](https://wp-eventmanager.com/product/event-countdown/): A timer on the event page until it starts
 
-  **👨‍💻 Developer friendly**: Built with a straightforward coding structure making it easy for developers to work with it as per their event business requirements.  
+= Event Registration System with RSVP and Attendee Management =
 
-  **⚙️ Customizable**: Make changes to the event plugin settings as per your need.
- 
-  **✏️ Field editor**: Easily add, edit or delete form fields from your event submission form. 
+* [Registrations](https://wp-eventmanager.com/product/wp-event-manager-registrations/): Your own registration fields, and RSVP for free events
+* [Attendee Information](https://wp-eventmanager.com/product/wp-event-manager-attendee-information/): Collects details from each ticket holder at checkout
+* **Attendee records:** Kept in your WordPress admin
 
-  **🏷️ Easy event classification**: Classify events into different types and categories for better identification.
- 
-  **👁️ Event preview**: Get an event preview before going live to make any last-minute changes if needed.
- 
-  **🤖 Page builder compatibility**: The events plugin is compatible with major page builders like Gutenberg, Elementor etc.  
+= Event Ticketing: Sell Tickets and Take Bookings with WooCommerce =
 
-  **📊 Detailed event dashboard**: Get a detailed dashboard for all your events and make changes to it as per requirements. 
- 
-  **📲 Fully responsive**: it is fully responsive and it fits well with every screen size. 
+* [Sell Tickets](https://wp-eventmanager.com/product/wp-event-manager-sell-tickets/): Paid, free and donation tickets through WooCommerce, with a PDF ticket emailed after payment and no commission taken
+* [WPSeats](https://wp-eventmanager.com/product/wpseats/): Buyers pick their own seat
+* [Stripe Split Payment](https://wp-eventmanager.com/product/wp-event-manager-stripe-split-payment/): The organizer gets their share of each ticket sale
+* [WooCommerce Paid Listings](https://wp-eventmanager.com/product/wp-event-manager-woocommerce-paid-listings/): Organizers pay a fee before their event goes live
 
-  **🎪 Frontend event submission form**: GIve event organizers the ultimate freedom of submitting their events on your website. 
- 
-  **🔠 Multi-lingual support**: Translate the event plugin into your preferred language to offer a better user experience.
- 
-WP Event Manager comes with 40 inbuilt language translations to make it more convenient for you to use the plugin. 
+= QR Check-in and Guest Lists at the Door =
 
-It also supports Right-To-Left (RTL) languages as standard, so you can use the plugin for international events.
+* [Event App](https://wp-eventmanager.com/product/organizer-app/): Door staff scans tickets on their phones, even when the Wi-Fi is down (free app, works with Registrations or Sell Tickets)
+* **Multi-device sync:** The front gate and the side door see the same guest list
+* **App branding:** The check-in app shows your organization’s branding
+* [Guest List](https://wp-eventmanager.com/product/guest-list/): The guest list for each event in one place
+* [Name Badges](https://wp-eventmanager.com/product/name-badges/): Attendee badges ready to print for the day
 
-More languages can be added to this list. You can be a contributor to our translation efforts to help us add more languages to it. [Click](https://translate.wordpress.org/) here to be a contributor. 
+= Virtual Event Plugin for Online and Hybrid Events =
 
-== 👑 Get More From WP Event Manager With Its Premium addons ==
+* [Zoom](https://wp-eventmanager.com/product/wp-event-manager-zoom/): Meetings and webinars created from the event, with the joining link sent to attendees
+* [Expo Networking](https://wp-eventmanager.com/product/expo-networking/): Online booths and sessions for exhibitors and sponsors
+* **Hybrid events:** One event, with people in the hall and people watching online
 
-We offers 37+ premium add-ons for different event management needs. Explore some of our best-selling event addons:
+= Conference Management with Speakers and Schedules =
 
-  **📅 [Event Calendar](https://wp-eventmanager.com/knowledge-base/event-calendar/)**: Enables you to display your event dates and details through an interactive events calendar on your events website. 
+* [Speaker and Schedule](https://wp-eventmanager.com/product/speaker-and-schedule/): Speaker profiles on the event page, plus a session timetable by room and start time
+* **Paid conference tickets:** Different ticket types through Sell Tickets, with QR check-in on the day
+* **AI Matchmaking:** Part of Registrations, it suggests which attendees should meet
 
-  **🎫 [Sell Tickets](https://wp-eventmanager.com/knowledge-base/sell-tickets/)**: Allows you to efficiently sell event tickets, share them with attendees through emails and accept payment through WooCommerce.  
+= Event Marketing, Email and CRM Tools =
 
-  **📇 [Event Registration](https://wp-eventmanager.com/knowledge-base/registrations/)**: Helps you manage event registrations through an easily customizable events registration form that your attendees need to fill in.
+* [Emails](https://wp-eventmanager.com/product/wp-event-manager-emails/): Confirmations and reminders that go out on their own
+* [SMS](https://wp-eventmanager.com/product/sms-notifications/): Text reminders through Twilio
+* **Email lists:** New attendees added to [Mailchimp](https://wp-eventmanager.com/product/wp-event-manager-mailchimp/), [Brevo](https://wp-eventmanager.com/product/brevo/), [ActiveCampaign](https://wp-eventmanager.com/product/activecampaign/) or [Constant Contact](https://wp-eventmanager.com/product/constant-contact/)
+* **CRM sync:** Contacts sent to [HubSpot](https://wp-eventmanager.com/product/hubspot-crm/), [Salesforce](https://wp-eventmanager.com/product/salesforce/) or [Zoho CRM](https://wp-eventmanager.com/product/zoho-crm/)
+* [Zapier](https://wp-eventmanager.com/product/zapier/): For any app not on this list
 
-  **🔁 [Recurring Events](https://wp-eventmanager.com/knowledge-base/recurring-events/)**: Simplifies your recurring event management process by updating your recurring event dates automatically on your events calendar.  
+= Event Listings, Maps, and Display Options =
 
-  **💳 [Stripe Split Payment](https://wp-eventmanager.com/knowledge-base/stripe-split-payment/)**: Distributes the events ticket revenue among the website owner and event organizer making it easy for admins to monetize their events website.
+* **Maps:** The venue on [Google Maps](https://wp-eventmanager.com/product/wp-event-manager-google-maps/) or [OpenStreetMap](https://wp-eventmanager.com/product/openstreetmap/)
+* **Sliders, Colors and Event Tags:** [Featured events up front](https://wp-eventmanager.com/product/wp-event-manager-sliders/), [categories color-coded](https://wp-eventmanager.com/product/wp-event-manager-colors/) and [event tags](https://wp-eventmanager.com/product/wp-event-manager-event-tags/)
+* [Embeddable Event Widget](https://wp-eventmanager.com/product/wp-event-manager-embeddable-event-widget/): Your events shown on a partner's website
+* [Bookmarks](https://wp-eventmanager.com/product/wp-event-manager-bookmarks/) and [Alerts](https://wp-eventmanager.com/product/wp-event-manager-alerts/): Visitors save events and hear about new ones
+* [Contact Organizer](https://wp-eventmanager.com/product/wp-event-manager-contact-organizer/): A form for messaging the organizer directly
+* [Google reCAPTCHA](https://wp-eventmanager.com/product/wp-event-manager-google-recaptcha/): Stops bots on the submission form
+* [Export Events](https://wp-eventmanager.com/product/wp-event-manager-export/) and [Google Analytics](https://wp-eventmanager.com/product/wp-event-manager-google-analytics/): Event data out for reports and traffic in Analytics
 
-  **🤑 [WooCommerce Paid Listing](https://wp-eventmanager.com/knowledge-base/woocommerce-paid-listings/)**: Offers a great way to monetize your events website by earning commissions from event organizers for posting their events on your events website. 
+== Integrations: A WooCommerce Event Plugin That Works With Your Tools ==
 
-  **💻 [Expo Networking](https://wp-eventmanager.com/knowledge-base/expo-and-networking-for-organizers/)**: Creates engaging virtual exhibitions or events with interactive booths, sessions, and more. 
+It's built as a WooCommerce event plugin, so if you already run a store, tickets show up next to your other orders. That's the main reason store owners pick it as their WooCommerce event manager plugin. The full list is on the [integrations page](https://wp-eventmanager.com/integrations/).
 
-  **🎦 [Zoom](https://wp-eventmanager.com/knowledge-base/zoom/)**: lets you create uninterrupted virtual meets with the power of Zoom where meeting links can be shared directly from the events website.
+* **WooCommerce:** Ticket checkout with 100+ payment gateways, including Stripe and PayPal
+* **Stripe:** Split payments between you and the organizers
+* **Zoom:** Meetings and webinars
+* **Twilio:** SMS reminders
+* **Email marketing:** Mailchimp, Brevo, ActiveCampaign, Constant Contact
+* **CRM:** HubSpot, Salesforce, Zoho CRM
+* **Zapier:** Connect thousands of other apps
+* **Google:** Maps, Calendar (through iCal), Analytics and reCAPTCHA, plus OpenStreetMap as a maps option
+* **Page builders:** Elementor and the block editor
+* **REST API:** Custom apps and front ends for developers
 
-  **🎙️ [Speaker and Schedule](https://wp-eventmanager.com/knowledge-base/speaker-and-schedule/)**: Displays the names of your event speakers and their speech schedule at your event. 
+== WordPress Event Themes Built for WP Event Manager ==
 
-The list goes on. Explore the entire list of our event addons here.
+WP Event Manager has [28 matching event themes](https://wp-eventmanager.com/wodpress-event-themes/), from conferences to weddings, and each is styled for one type of event:
 
-== 📖 Documentation: Simplifying Plugin Usage for Everyone ==
+* **Conferences and business:** Conference, Web Summit, Expo, Businex, Science Research
+* **Jobs and education:** Job Fair, Virtual Jobs Fair, Online Class, Online Education, Webinar
+* **Sport and wellness themes:** Running, Soccer Club, Water Sports, Yogasan and Fitness
+* **Music, film and nightlife:** Festival, DJ Theme, Cinema, Theater, Insighter
+* **Celebrations:** Wedding Planner, Birthday, Christmas Party
+* **Lifestyle and hobbies:** Fashion, Beauty, Food Drink, Games
+* **Causes and communities:** Charity, Community
 
-For a detailed user guide, check out our **[Knowledge base Section](https://wp-eventmanager.com/knowledge-base/)** on our official website or visit our **[YouTube channel](https://www.youtube.com/channel/UCnfYxg-fegS_n9MaPNU61bg)** for tutorial videos on our event plugins.
+Live previews of every theme are on [themes.wp-eventmanager.com](https://themes.wp-eventmanager.com).
 
-== 🙋‍♂️ Support: Quality Assistance for Seamless Event Management ==
+If you use WP Event Manager, please [leave a review](https://wordpress.org/support/plugin/wp-event-manager/reviews/). It helps other organizers decide.
 
-WP Event Manager is backed by a friendly and sincere support team who are always ready to assist its users in case of need.
+== Pricing: Start Free, Add Only What You Need ==
 
-The users of WP Event Manager free version get full access to all our documentation, FAQs, and YouTube video tutorials for assistance whereas the paid event plugin owners can reach out to our support team by raising support tickets whenever they face any difficulties with our event plugins. 
+The core event manager plugin is free. When you need more, buy single add-ons or one of these bundles:
 
-[Click here](https://support.wp-eventmanager.com/portal/en/signin) to raise a support ticket if you are facing issues with any of our premium plugins. 
+* **Event Manager Plus:** Add-ons for displaying and promoting events
+* **Event Manager Pro:** Add-ons for registrations and ticket sales
+* **Virtual Event Manager Pro:** Add-ons for online and hybrid events
+* **All Events Manager Pro:** Add-ons for every type of event, in one bundle
 
-== 🧩 Supercharge Your Events with Powerful Integrations ==
+Prices are on our [pricing page](https://wp-eventmanager.com/pricing/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=listing).
 
- **🚾 [WooCommerce integration](https://wp-eventmanager.com/product/wp-event-manager-woocommerce-paid-listings/)**: Strengthen the payment structure of your event business and sell event tickets freely with WooCommerce. 
+== Resources and Documentation ==
 
- **🎦 [Zoom integration](https://wp-eventmanager.com/product/wp-event-manager-zoom/)**: Make your virtual meetings and conferences interruption-free. 
-
- **📍 [Google Maps integration](https://wp-eventmanager.com/product/wp-event-manager-google-maps/)**: Display the location of your events on Google Maps on your events website. 
-
- **📨 [Hubspot CRM integration](https://wp-eventmanager.com/product/hubspot-crm/)**: Manage your events attendee data like a pro with Hubspot integration. 
-
- **📨 [Sendinblue integrations](https://wp-eventmanager.com/product/wp-event-manager-sendinblue/)**: Synchronize events attendee data and automate email marketing. 
-
- **📨 [Mailchimp integration](https://wp-eventmanager.com/product/wp-event-manager-mailchimp/)**: Automatically synchronize event attendee information and strengthen email marketing strategies. 
-
- **📨 [Zoho integration](https://wp-eventmanager.com/product/zoho-crm/)**: Know your event guests better and send customized emails to them to improve your events marketing style.  
-
- **📨 [Constant Contact integration](https://wp-eventmanager.com/product/constant-contact/)**: Experience email marketing automation and real-time event attendee data synchronization. 
-
- **📨 [Salesforce CRM integration](https://wp-eventmanager.com/product/salesforce-crm/)**: Simplifying events guest data management and events email marketing. 
-
- **📨 [Active Campaign integration](https://wp-eventmanager.com/product/active-campaign/)**: Manage user data easily with an automatic data syncing facility.
-
- **💳 [Stripe integration](https://wp-eventmanager.com/product/wp-event-manager-stripe-split-payment/)**: Allows you to earn commission from your events website without hassle. 
-
- **📈 [Google Analytics](https://wp-eventmanager.com/product/wp-event-manager-google-analytics/)**: Easily measure the success of your events by tracking event ticket sales and more. 
-
- **🤖 [Elementor](https://wp-eventmanager.com/integrations/)**: Create an event calendar, sell event tickets, manage event registrations and do more on your events website and place all your website elements in your preferred location by simply dragging and dropping. 
-
- **🗓️ [Google Calendar Integration](https://wp-eventmanager.com/product/wp-event-manager-ical/)**: Display your events on Google Calendar or any other calendar with our iCAL plugin. 
-
-== 🔖 Boost Ticket Sales with Our Dynamic Ticketing Plugin ==
-
-Sell event tickets, manage registrations and take control of your entire ticketing system with our robust event management plugin: **[Sell Tickets](https://wp-eventmanager.com/product/wp-event-manager-sell-tickets/)**
-
- **🎫 Sell multiple tickets**: Maximize ticket sales by offering multiple ticket types including paid, donation and free. 
-
- **📧 Share digital tickets**: Send event tickets in easily downloadable PDFs through emails to buyers. 
-
- **🔐 Secure payment with WooCommerce**: Experience the ultimate comfort of managing ticket transactions through WooCommerce. 
-
- **📃 Detailed report**: Measure the success of your events with a detailed report on your event ticket sales and registrations. 
-
- **📇 Customizable registration**: Create customized registration forms for event ticket buyers to fill in at the time of purchasing tickets. 
-
- **🔍 QR scan code**: Add QR scan code on tickets to simplify the check-in process for both event attendees and event organizers. 
-
- **👥 Create a multi-vendor marketplace**: Transform your ordinary events website into a multi-vendor marketplace where you can earn commission from other event organizers for selling their event tickets on your website
-
-== 📱 Organizer App: A Game-Changer for All Event Organizers ==
-
-The Organizer app from WP Event Manager brings the best event management solution for event organizers at their fingertips.
-
- **✅ Track attendee check-in**: Offering event organizers the comfort of managing and tracking attendee check-ins through their mobiles. 
-
- **👨‍👩‍👦‍👦 Manage attendee data**: Organizers can manage event attendee data and experience real-time data syncing on all devices. 
-
- **🛜 Work offline**: When offline, it saves all the important event data and syncs it immediately after the connection is restored. 
-
- **📅 Handle event lists**: Organizers get a detailed dashboard for all their past and upcoming events. 
-
- **▶️ YouTube video of [Organizer app](https://www.youtube.com/watch?v=lfX1uz-CvHc&t=1s)**
-
-== 📆 Manage Event Schedules effortlessly with the Event Calendar ==
-
-Making event schedule management super easy with an event calendar that offers much more than an ordinary calendar. 
-
- **🗓️ Display upcoming events**: Attract more audiences to your events website by showcasing event dates on an interactive calendar. 
-
- **🗓 Calendar widget**: Maximize your calendar exposure by displaying it in a widget form. 
-
- **🚀 Quick Calendar access**: let your customers get the details of your events by simply placing the cursor on the calendar at their targetted date.
-
- **</> Shortcode calendar view**: Display past and upcoming events all on your event calendar with shortcodes. 
-
- **⊞ Calendar layout**: Choose your preferred layout for your events calendar on your website. 
-
- **🔎 Simplify event search**: Show all your events on a calendar to make it easy for website visitors to find events quickly. 
-
-Use the Event Calendar addon for the best event schedule management on your website.
-
-== 🏆 Awards and Recognitions ==
- 
-The event plugin has received several awards and recognition due to its sheer excellence. 
-
-* Won the 2nd position in **[Monster Awards 2022](https://wp-eventmanager.com/monster-award-winner-2022/)** for being the best booking and appointment WordPress plugin. 
-
-* Recognized as one of the **[Most trusted Indian companies in 2023](https://wp-eventmanager.com/most-trusted-indian-companies-2023/)** by World Brand Affairs.
-
-* Awarded for being one of the **[Fastest-growing WordPress product companies](https://wp-eventmanager.com/fastest-growing-wordpress-product-company/)** at the WASME.
-
-* Secured a Bronze at **[WP Awards 2023](https://wp-eventmanager.com/wp-awards-2023/)**.
- 
-* Became the first runner-up at the **[Startup of the Year](https://wp-eventmanager.com/first-runner-up-startup-2023/)** award.
- 
-* Awarded at the International Business Conclave 2024 for being the **[Best Event Management plugin for WordPress](https://wp-eventmanager.com/international-business-conclave-2024/)**.
-
-* Awarded for being one of the top **[SME Businesses](https://wp-eventmanager.com/flaunts-fruits-labor-award/)** in the IT Services - CMS - Extensions/Plugins category 2024.
-
-== 🎨 WP Event Manager themes ==
-
-With power-packed event plugins, WP Event Manager has recently launched a set of event themes that are fully compatible with its plugins. 
-
-Key features of the event themes include: 
-
- **📱 Fully responsive**: Get designs that look good on every screen. 
- **🎫 Compatible with WooCommerce**: Sell your event tickets with ease.  
- **🎨 Simple and classy designs**: Sleek designs that attract every eye to your events. 
- **🌐 Cross-browser support**: Suitable for all types of browsers. 
- **👨🏻‍💻 Friendly support**: Get assistance whenever you need. 
-
-[Discover the event themes now!](https://wp-eventmanager.com/wodpress-event-themes/) 
+* [Live Demo](https://demo.wp-eventmanager.com): Try the features before you install
+* [Documentation](https://support.wp-eventmanager.com/portal/en/kb): Setup guides
+* [Video Tutorials](https://www.youtube.com/channel/UCnfYxg-fegS_n9MaPNU61bg): Walkthroughs on YouTube
+* [Support Forum](https://wordpress.org/support/plugin/wp-event-manager/): Help with the free plugin
+* [Event Themes](https://wp-eventmanager.com/wodpress-event-themes/): Themes made for WP Event Manager
 
 == 🌟 Reviews ==
 
@@ -235,58 +169,42 @@ https://www.youtube.com/watch?v=AUIJIHPnDws&t=59s
 
 https://www.youtube.com/watch?v=Xaty-rpx95Y
 
-== 📢 Join our community ==
+https://www.youtube.com/watch?v=kJSL9q6soTU&t=2s
 
-Join our **[Facebook community](https://www.facebook.com/groups/wpeventmanager)** and **[Slack community](https://join.slack.com/t/wpeventmanager/shared_invite/zt-1paer3jkl-IJer09kGsWL1DS2rU2yG~Q)** to interact with our users, and share your experiences and queries related to our events plugin. 
-Subscribe to our **[YouTube channel](https://www.youtube.com/channel/UCnfYxg-fegS_n9MaPNU61bg)** for regular updates and tutorials. 
-If you are already a user, please share your reviews on **[WordPress](https://wordpress.org/plugins/wp-event-manager/)**. 
+== Frequently Asked Questions ==
 
-== 👑 WordPress Experts That Featured Us ==
+= Does WP Event Manager support WooCommerce? =
+Yes, Sell Tickets integrates event tickets into your WooCommerce cart. Your customers can pay via the same payment options you have on your store.
 
-- **[Kinsta](https://kinsta.com/blog/wordpress-events-plugin/)**: "The WP Event Manager plugin **features a lightweight interface and a beautiful user experience**. It has caching built-in, a wonderful search module and a completely responsive design."
+= What payment gateways are supported? =
+Stripe, PayPal and any other gateway compatible with WooCommerce. If you host events for other organizers, Stripe Split Payment can send them their share.
 
-- **[Hubspot](https://www.hubspot.com/)**: "[WP Event Manager](http://www.wp-eventmanager.com/) is a WordPress plugin that allows you to add event listings directly to your website. This feature-rich event management plugin lets you add, manage, and categorize event listings in your WordPress dashboard."
+= Does WP Event Manager work with Elementor? =
+Yes, WP Event Manager works with Elementor, and the block editor is supported too, so you can place event listings on any page with the builder you already use.
 
-- **[WP Mayor](https://wpmayor.com/wp-event-manager-review/)**: "I was very impressed how fast and easy it was to set up the plugin. After installation, it literally took just two clicks to create the pages and shortcodes for a basic event management system."
+= Does WP Event Manager have support for recurring events? =
+Yes, using the Recurring Events add-on. Pick daily, weekly, or monthly on the event form. Each date then shows up on your event calendar.
 
-- **[WPlift](https://wplift.com/wp-event-manager-review/)**: "WP Event Manager adds full support for event listings to WordPress. It’s like EventBrite, but unique to your WordPress site."
+= Can I host virtual & hybrid events? =
+Yes, once the Zoom add-on is connected, WP Event Manager sets up the Zoom meeting or webinar for each event. Expo Networking adds online booths. You can also have an audience in the room and another watching online at the same event.
 
-- **[Visual Composer](https://visualcomposer.com/blog/visual-composer-and-wp-event-manager-integration/)**: “WP Event Manager is a user-friendly, scalable and full-featured event management plugin for adding event listing functionality to the WordPress site."
+= How do I scan attendees in with a QR code? =
+There's a QR code printed on every ticket. Your staff scans the code with the Event App, and the Event App still works if the venue has no internet.
 
-- **[Themeisle](https://themeisle.com/blog/wp-event-manager-plugin-review/)**: "WP Event Manager is a free WordPress plugin that makes any event look appealing on your site. With it, you can create events yourself and/or give a free hand to other people too." 
+= Can developers customize WP Event Manager? =
+Yes, developers can use the REST API and hooks, and override the plugin's templates from their theme.
 
-== 💲 WP Event Manager Pricing ==
+= What is free and what is premium on WP Event Manager? =
+The free plugin supports event listings, search, front end submission and organizer and venue pages. The calendar, registration, ticket sales, check-in, Zoom, and marketing tools are paid add-ons.
 
-**WP Event Manager** offers a flexible pricing structure where addons are available for individual purchases and in bundles. The pricing structure is created in such a way that event businesses of all sizes can access it. 
+= What does my license include? =
+Each license includes one year of updates and support. Renew to keep getting new features, compatibility with new WordPress versions, and help from our support team.
 
-The cost of an individual plugin or bundle usually varies based on the number of sites they are being purchased for. To get more details on our event plugin prices and bundles, click here.
-
-We also offer paid customization services to our clients. Find out the details from [here](https://wp-eventmanager.com/support-policy/).
-
-== ➡️ What Else Do We Have for You? ==
-
-If you have liked our WordPress event management plugin and its features, you can also have a look at our newly launched restaurant management solution:
-
-**[WP Food Manager](https://wpfoodmanager.com/)**: It offers a comprehensive restaurant business management solution that covers everything that you need to take your food business online and increase sales. 
-
-The WP Food Manager package consists of some feature-rich WordPress plugins that help you add various restaurant management functionalities including online food ordering, delivery services, and more.
-
-== ❓ Frequently Asked Questions ==
-
-= Is WP Event Manager compatible with the latest version of WordPress? =
-Yes, we update our plugins regularly based on WordPress updates to ensure that they work well with the latest WordPress version.  
-
-= Can I add multiple types of event tickets with Sell Tickets? =
-Yes, with the Sell Tickets addon, you can sell three types of event tickets: Paid, Free, and Donation. 
-	
-= How do I sell tickets to events on my events calendar? =
-The calendar addon from WP Event Manager lets you add an attractive events calendar on your website and for the ticket selling feature, you need to pick the Sell Tickets addon with which you can sell your tickets seamlessly. 
-
-= Does WordPress have a Calendar feature? =
-WordPress does not have a built-in event calendar. However, if you want to add a calendar to your events website, you can easily do that with a specialized calendar plugin like WP Event Manager’s calendar addon.
+= Do you take a commission on ticket sales? =
+No, the only fee is the one your payment gateway charges.
 
 = How can I report security bugs? =
-You can report security bugs through the Patchstack Vulnerability Disclosure Program. The Patchstack team help validate, triage and handle any security vulnerabilities. [Report a security vulnerability.]( https://patchstack.com/database/vdp/9e5fb8c2-a4d2-4fb4-b9f5-97c718eca70a )
+Please send them to us through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fb8c2-a4d2-4fb4-b9f5-97c718eca70a).
 
 == Screenshots ==
 
@@ -340,92 +258,23 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 25. All Event Registrations - Admin Panel
 
-== External Services ==
-
-This plugin connects to external services in order to provide certain features. All external service connections are documented below with clear information about what data is sent, when, and why.
-
-1. IP-API (https://ip-api.com/)
-   - Purpose: Used to detect approximate user location based on IP address. This information is collected during the deactivation feedback survey.
-   - Data Sent: The user's IP address is sent to IP-API to retrieve location information (city, country).
-   - Data Received: Location information (city, country).
-   - When Used: When the admin deactivates the plugin and the deactivation feedback form is submitted.
-   - Terms of Service: https://ip-api.com/docs/legal
-   - Privacy Policy: https://ip-api.com/docs/legal
-
-2. Google Maps Geocoding API (https://maps.googleapis.com/maps/api/geocode/json)
-   - Purpose: Used to convert event addresses into geographic coordinates (latitude/longitude) for map display and location-based features.
-   - Data Sent: Event address information entered by event organizers (street address, city, country, etc.). An API key is required and must be configured by the site administrator.
-   - Data Received: Geocoding results including latitude, longitude, and formatted address.
-   - When Used: When an event is created, updated, or when the geocoding cache needs to be refreshed. Only when Google Maps Geocoding API key is configured in plugin settings.
-   - How to Disable: Leave the Google Maps API key field empty in WP Event Manager settings (Settings > WP Event Manager > Google Maps).
-   - User Agent: Requests include site URL and plugin version in the user-agent header for tracking purposes.
-   - Terms of Service: https://cloud.google.com/maps-platform/terms
-   - Privacy Policy: https://policies.google.com/privacy
-
-3. IP-API Geolocation (https://ip-api.com/json/) [used in deactivation feedback]
-   - Purpose: Used to retrieve location information from user IP addresses during the deactivation feedback process.
-   - Data Sent: User's IP address.
-   - Data Received: Location information (city, country).
-   - When Used: When plugin deactivation feedback is submitted.
-   - Terms of Service: https://ip-api.com/docs/legal
-   - Privacy Policy: https://ip-api.com/docs/legal
-
-4. WP Event Manager API (https://wp-eventmanager.com/)
-   - Purpose: Used for multiple functions including plugin updates, addon information retrieval, licensing validation, and deactivation feedback.
-   - Data Sent: Depending on the specific API call, this may include:
-     - Site URL and plugin version (for update checks)
-     - License key and site information (for license validation)
-     - Plugin usage data and deactivation reasons (for feedback collection)
-     - Admin email, username, and location information (for deactivation feedback)
-     - Plugin text-domain and addon information (for addon listings)
-   - Data Received: Plugin update information, license status, addon listings, and confirmation receipts.
-   - When Used: 
-     - When checking for plugin updates (automatic WordPress cron)
-     - When validating premium plugin licenses (user action)
-     - When displaying addon listings in admin panel (admin page load)
-     - When plugin is deactivated (user action - for feedback collection)
-   - Terms of Service: https://wp-eventmanager.com/terms-of-use/
-   - Privacy Policy: https://wp-eventmanager.com/privacy-policy/
-
-5. WP Event Manager Addons API (https://wp-eventmanager.com/plugins)
-   - Purpose: Used to retrieve premium addon listings and product information for the admin addons page.
-   - Data Sent: HTTP request with basic headers, no personal data transmitted.
-   - Data Received: HTML content containing addon listings, product information, and pricing.
-   - When Used: When the admin addons page is loaded and the cache has expired (7-day cache).
-   - Terms of Service: https://wp-eventmanager.com/terms-of-use/
-   - Privacy Policy: https://wp-eventmanager.com/privacy-policy/
-
-6. Google reCAPTCHA (https://www.google.com/recaptcha/api.js)
-   - Purpose: Used to protect event submission forms from spam and automated abuse through reCAPTCHA verification.
-   - Data Sent: User interaction data with reCAPTCHA widget, and the user's IP address is sent to Google's reCAPTCHA service for verification.
-   - Data Received: reCAPTCHA verification response (score or pass/fail result).
-   - When Used: When reCAPTCHA is enabled on event submission forms and users submit the form.
-   - How to Disable: reCAPTCHA can be disabled in plugin settings for each form type.
-   - Terms of Service: https://policies.google.com/terms
-   - Privacy Policy: https://policies.google.com/privacy
-
-7. Social Media Sharing Links
-   - Purpose: The plugin provides links to share event information on social media platforms.
-   - Services Used: Facebook, LinkedIn, and Xing share buttons are provided as direct links to these platforms' native sharing interfaces.
-   - Data Sent: Event permalink and title (transmitted to social media platforms when users click share buttons).
-   - When Used: When event details page is viewed and users voluntarily click on social sharing buttons.
-   - Terms of Service and Privacy: Refer to respective social media platform policies:
-     - Facebook: https://www.facebook.com/policies/
-     - LinkedIn: https://www.linkedin.com/legal/
-     - Xing: https://corporate.xing.com/en/about-xing/legal/
-
-== Important Notes about External Services ==
-
-- All external service API calls use WordPress standard functions (wp_remote_get/wp_remote_post) with appropriate timeout and security settings.
-- No sensitive user data (passwords, payment information, personal identification numbers) is transmitted to external services.
-- Most external service usage is optional and can be disabled by:
-  - Not providing an API key for Google Maps (location features)
-  - Disabling reCAPTCHA in form settings
-  - Not using related premium add-ons
-- Users should review the privacy policies of third-party services, especially Google Services, for complete information about data handling practices.
-- Site administrators should ensure they have proper Terms of Service and Privacy Policy disclosures on their website that inform users about these external service connections.
-
 == Changelog ==
+
+= [3.4.3] 24-12-2026 =
+
+Fixed : Security hardening for password-protected content.
+Fixed : Security hardening for front-end event submission and file uploads.
+Fixed : Organizer Dashboard Delete and Duplicate refused the owner of the organizer.
+Fixed : Security hardening for AJAX file uploads.
+Fixed : Security hardening for event duplication.
+Fixed : Event start and end time saved from wp-admin now use the same format as the front-end form.
+Fixed : Event titles containing a less-than sign followed by text were cut off when submitted from the front-end form.
+Fixed : [venue_dashboard] shows fatal error when posts_per_page is not a number.
+Fixed : [event_organizers] pagination hide organizers because the page count ignored letter grouping.
+Fixed : "Hide cancelled events" setting not working correctly.
+Fixed : Event view count increased on every page reload by the same visitor.
+Fixed : Event published from wp-admin was set to Expired straight away, with expiry date 1970-01-31, when listing expiry is set in days.
+Fixed : Various Security, Code Improvements and Bug Fixes.
 
 = [3.4.2] 29-10-2026 =
 

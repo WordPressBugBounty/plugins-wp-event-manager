@@ -28,7 +28,7 @@ if (get_option('event_manager_form_fields') && is_array(get_option('event_manage
                         <span><?php echo esc_attr($wpem_venue->post_title); ?></span>
                     </div>
                     <div class="wpem-venue-description">
-                        <?php $wpem_content = apply_filters('wpem_the_content',$wpem_venue->post_content);
+                        <?php if(post_password_required($wpem_venue)){ echo get_the_password_form($wpem_venue); $wpem_content = ''; } else { $wpem_content = apply_filters('wpem_the_content',$wpem_venue->post_content); }
                         if ( is_string( $wpem_content ) && ! empty( $wpem_content ) ) {
                             echo wp_kses_post( $wpem_content );
                         }?>

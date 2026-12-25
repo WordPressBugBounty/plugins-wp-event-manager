@@ -7,11 +7,11 @@
 * Author URI: https://www.wp-eventmanager.com
 * Text Domain: wp-event-manager
 * Domain Path: /languages
-* Version: 3.4.2
+* Version: 3.4.3
 * Since: 1.0.0
 * Requires at least: 6.5
-* Tested up to: 7.1
-* Requires PHP: 7.6
+* Tested up to: 7.2
+* Requires PHP: 7.4
 * Copyright: 2019 WP Event Manager
 * License: GNU General Public License v3.0
 * License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -45,7 +45,7 @@ class WP_Event_Manager {
 	 * @var plugin version
 	 * @since  3.1.33
 	 */
-	private static $wpem_verion = '3.4.2';
+	private static $wpem_verion = '3.4.3';
 
 
 	/**
@@ -136,6 +136,7 @@ class WP_Event_Manager {
 		
 		// Defaults for core actions
 		add_action('event_manager_notify_new_user', 'wp_event_manager_notify_new_user', 10, 2);
+		add_action( 'admin_footer', array( $this, 'wpem_setup_wizard_footer_help' ) );
 
 		// Duplicate the_content filter for Wp event Manager plugin
 		global $wp_embed;
@@ -167,6 +168,8 @@ class WP_Event_Manager {
 		WP_Event_Manager_Install::install();
 		// Show notice after activating plugin
 		update_option('event_manager_rating_showcase_admin_notices_dismiss','0');
+		// Show welcome notification on first plugin activation.
+add_option('wpem_welcome_notice_dismissed', 'no');
 		// 3.1.37.1 change field option name
 		if(!empty(get_option('event_manager_form_fields', true))) {
 			$all_fields = get_option('event_manager_form_fields', true);
@@ -423,6 +426,7 @@ class WP_Event_Manager {
 			wp_schedule_event(time(), 'twicedaily', 'event_manager_clear_expired_transients');
 		}
 	}
+	
 	/**
 	 * Restrict access to the dashboard for non-organizer and non-administrator users.
 	 *
@@ -434,21 +438,8 @@ class WP_Event_Manager {
 	 */
 	public function wpem_restrict_non_organizer_access_to_dashboard() {
     	if (is_user_logged_in()) {
-    		$current_user = wp_get_current_user();
-    
-    		// Get allowed roles from option, fallback to all roles if not set
-    		$allowed_roles = get_option('event_manager_allowed_submission_roles', array_keys(wp_roles()->roles));
-    
-    		// Ensure $allowed_roles is always an array
-    		if (!is_array($allowed_roles)) {
-    			// Convert comma-separated string to array safely
-    			$allowed_roles = array_filter(array_map('trim', explode(',', $allowed_roles)));
-    		}
-    
-    		$allowed_roles = array_map('strtolower', $allowed_roles);
-    		$user_roles    = array_map('strtolower', $current_user->roles);
-    
-    		if (!in_array('administrator', $user_roles) && !array_intersect($allowed_roles, $user_roles)) { ?>
+    		// Same role check as the server-side handlers ("Who Can Submit Events").
+    		if (!wpem_user_role_can_submit()) { ?>
     			<p class="account-sign-in wpem-alert wpem-alert-info">
     				<?php esc_html_e('You do not have permission to manage this dashboard.', 'wp-event-manager'); ?>
     			</p>
@@ -456,7 +447,24 @@ class WP_Event_Manager {
     		}
     	}
     }
+
+	public function wpem_setup_wizard_footer_help() {
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        if ( ! isset( $_GET['page'] ) || 'event-manager-setup' !== sanitize_text_field( wp_unslash( $_GET['page'] ) ) ) {
+            return;
+        }
+        ?>
+        <div class="wpem-admin-footer-help">
+            <p>
+                <?php esc_html_e( 'Need help setting up WP Event Manager?', 'wp-event-manager' ); ?>
+                <a href="#" class="wpem-open-zoho-form"><?php esc_html_e( 'Get Free Setup Guidance', 'wp-event-manager' ); ?></a>
+            </p>
+        </div>
+        <?php
+    }
 }
+
 
 /**
  * Create link on plugin page for event manager plugin settings.
@@ -468,6 +476,7 @@ function wpem_add_plugin_page_event_manager_settings_link($links) {
         return $links;
 }
 add_filter('plugin_action_links_'.plugin_basename(__FILE__), 'wpem_add_plugin_page_event_manager_settings_link');
+
 
 /**
  * Main instance of WP Event Manager.

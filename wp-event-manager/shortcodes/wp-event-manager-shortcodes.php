@@ -129,6 +129,11 @@ class WP_Event_Manager_Shortcodes{
 			}
 		}
 
+		// "Who Can Submit Events": excluded roles cannot run dashboard actions.
+		if(!wpem_user_role_can_submit()) {
+			return;
+		}
+
 		if(!empty($_REQUEST['action']) && !empty($_REQUEST['_wpnonce']) && wp_verify_nonce(sanitize_text_field(wp_unslash($_REQUEST['_wpnonce'])), 'event_manager_my_event_actions')) {
 			$action = sanitize_title( wp_unslash($_REQUEST['action']));
 			$event_id = isset($_REQUEST['event_id']) ? absint(wp_unslash($_REQUEST['event_id'])) : 0;
@@ -312,10 +317,10 @@ class WP_Event_Manager_Shortcodes{
 		echo wp_kses_post($this->venue_dashboard_message);
 
 		$event_dashboard_columns = apply_filters('event_manager_event_dashboard_columns', array(
-			'event_title' => __('Title', 'wp-event-manager'),
-			'event_location' => __('Location', 'wp-event-manager'),
-			'event_start_date' => __('Start Date', 'wp-event-manager'),
-			'event_end_date' => __('End Date', 'wp-event-manager'),
+			// 'event_title' => __('Title', 'wp-event-manager'),
+			// 'event_location' => __('Location', 'wp-event-manager'),
+			// 'event_start_date' => __('Start Date', 'wp-event-manager'),
+			// 'event_end_date' => __('End Date', 'wp-event-manager'),
 			'view_count' => __('Viewed', 'wp-event-manager'),
 			'event_action' => __('Action', 'wp-event-manager'),
 		));
@@ -486,6 +491,10 @@ class WP_Event_Manager_Shortcodes{
 	 * Handles actions on organizer dashboard.
 	 */
 	public function organizer_dashboard_handler() {
+		// "Who Can Submit Events": excluded roles cannot run dashboard actions.
+		if(!wpem_user_role_can_submit()) {
+			return;
+		}
     	if (!empty($_REQUEST['action']) && !empty($_REQUEST['_wpnonce']) && wp_verify_nonce(sanitize_text_field(wp_unslash($_REQUEST['_wpnonce'])), 'event_manager_my_organizer_actions')) {
 			$action = sanitize_title(wp_unslash($_REQUEST['action']));
 			$organizer_id = isset($_REQUEST['organizer_id']) ? absint(wp_unslash($_REQUEST['organizer_id'])) : 0;
@@ -497,7 +506,7 @@ class WP_Event_Manager_Shortcodes{
 					throw new Exception(__('Invalid organizer.', 'wp-event-manager'));
 				}
 
-				if (!event_manager_user_can_edit_event($organizer_id)) {
+				if (!event_manager_user_can_edit_organizer($organizer_id)) {
 					throw new Exception(__('You do not have permission to perform this action.', 'wp-event-manager'));
 				}
 
@@ -550,7 +559,7 @@ class WP_Event_Manager_Shortcodes{
 				do_action('event_manager_my_organizer_do_action', $action, $organizer_id);
 
 			} catch (Exception $e) {
-				$this->organizer_dashboard_message = '<div class="event-manager-error wpem-alert wpem-alert-danger">' . $e->getMessage() . '</div>';
+				$this->organizer_dashboard_message = '<div class="event-manager-error wpem-alert wpem-alert-danger">' . esc_html($e->getMessage()) . '</div>';
 			}
 		}
 	}
@@ -660,6 +669,10 @@ class WP_Event_Manager_Shortcodes{
 	 * Handles actions on venue dashboard
 	 */
 	public function venue_dashboard_handler() {
+		// "Who Can Submit Events": excluded roles cannot run dashboard actions.
+		if(!wpem_user_role_can_submit()) {
+			return;
+		}
 		if ( !empty($_REQUEST['action']) && !empty($_REQUEST['_wpnonce']) && wp_verify_nonce(sanitize_text_field(wp_unslash($_REQUEST['_wpnonce'])), 'event_manager_my_venue_actions')	) {
 			$action = sanitize_title( wp_unslash($_REQUEST['action']));
 			$venue_id = isset($_REQUEST['venue_id']) ? absint(wp_unslash($_REQUEST['venue_id'])) : 0;
@@ -769,13 +782,16 @@ class WP_Event_Manager_Shortcodes{
 			}
 		}
 
+		// A non-numeric posts_per_page falls back to the default of 10.
+		$per_page = absint($atts['posts_per_page']) ?: 10;
+
 		// ....If not show the event dashboard
 		$args     = apply_filters('event_manager_get_dashboard_venue_args', array(
 			'post_type'           => 'event_venue',
 			'post_status'         => array('publish'),
 			'ignore_sticky_posts' => 1,
-			'posts_per_page'      => (int) $atts['posts_per_page'],
-			'offset'              => (max(1, get_query_var('paged')) - 1) * $atts['posts_per_page'],
+			'posts_per_page'      => $per_page,
+			'offset'              => (max(1, get_query_var('paged')) - 1) * $per_page,
 			'orderby'             => 'date',
 			'order'               => 'desc',
 			'author'              => get_current_user_id()
@@ -1618,11 +1634,8 @@ class WP_Event_Manager_Shortcodes{
 		$total_organizers = count( $all_organizers );
 		// Total number of pages.
 		$total_pages = $per_page > 0 ? (int) ceil( $total_organizers / $per_page ) : 1;
-
-		// Make sure current page does not exceed total pages.
-		if ( $total_pages > 0 && $paged > $total_pages ) {
-			$paged = $total_pages;
-		}
+		// $paged is capped after the letter groups are placed on pages (see below),
+		// because whole groups can need more pages than ceil(total / per_page).
 
 				$wpem_count_events = wpem_get_event_organizer_count();
 		$organizers_array = [];
@@ -1658,6 +1671,11 @@ foreach ($organizers_array as $letter => &$orgs) {
     $count_on_page += $group_size;
 }
 unset($orgs, $org); // reference cleanup
+		// Letter groups are kept whole, so the real page count comes from the assigned pages.
+		if (!empty($organizers_array)) {
+			$total_pages = $page_num;
+			$paged       = min($paged, $total_pages);
+		}
 
 		wp_enqueue_script('wp-event-manager-organizer');
 

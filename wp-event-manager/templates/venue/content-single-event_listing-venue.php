@@ -53,7 +53,7 @@ if (wpem_has_event_venue_ids() && !wpem_is_event_online()) : ?>
                                                 $wpem_venue = get_post($wpem_venue_id);  ?>
                                                 <div class="wpem-venue-description"><?php
                                                     $wpem_venue_content = get_post( $wpem_venue_id );
-                                                    $wpem_content = apply_filters('wpem_the_content',$wpem_venue_content->post_content);
+                                                    if(post_password_required($wpem_venue_content)){ echo get_the_password_form($wpem_venue_content); $wpem_content = ''; } else { $wpem_content = apply_filters('wpem_the_content',$wpem_venue_content->post_content); }
                                                     if(!empty($wpem_content)){
                                                     echo wp_kses_post( $wpem_content );}?>
                                                 </div>

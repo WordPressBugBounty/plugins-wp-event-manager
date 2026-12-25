@@ -101,7 +101,7 @@ if(!class_exists('WPEM_Event_Manager_Addons')) :
 								}
 							}
 							echo '<ul class="products columns-4">';
-							echo wp_kses_post($addons);
+							echo links_add_target(wp_kses_post($addons));
 							echo '</ul>';
 						} ?>
 						
@@ -159,15 +159,14 @@ foreach ($tags as $tag) {
 						}
 					}
 					echo '<div class="wpem-admin-theme-listing"><div class="wpem-row">';
-					echo wp_kses_post($themes);
+					echo links_add_target(wp_kses_post($themes));
 					echo '</div></div>'; ?>
 				</div>
 
 				<!--Bundle & Save-->
 				<div id="wpem-bundle-save" class="wpem-admin-bundle-page-container" style="display:none;">
-					<h1><?php esc_attr_e('Everything WP Event Manager in', 'wp-event-manager'); ?> <b><?php esc_attr_e('#4 simple bundle.', 'wp-event-manager'); ?></b></h1>
-
-					<?php $raw_bundle = wp_remote_get(
+					<?php $wpem_bundle = '';
+					$raw_bundle = wp_remote_get(
 						'https://wp-eventmanager.com/pricing/',
 						array(
 							'timeout'     => 10,
@@ -183,9 +182,8 @@ foreach ($tags as $tag) {
 						$dom->loadHTML($raw_bundle);
 		
 						$xpath = new DOMXPath($dom);
-						$wpem_bundle = '';
 
-						$tags = $xpath->query('//div[@class="wpem-container"]//div[@class="pricing-plan-container"]');
+						$tags = $xpath->query('//section[@class="pricing-bundle-section"]');
 
 						if ($tags && $tags->length > 0) {
 							foreach ($tags as $tag) {
@@ -193,9 +191,12 @@ foreach ($tags as $tag) {
 							}
 						}
 					}
-					echo '<div class="wpem-row">';
-					echo wp_kses_post($wpem_bundle);
-					echo '</div>'; ?>
+					if($wpem_bundle) {
+						// The button is an in-page anchor on the pricing page, so point it back to that page.
+						echo wp_kses_post(str_replace('href="#pricing-plan"', 'href="https://wp-eventmanager.com/pricing/#pricing-plan" target="_blank" rel="noopener"', $wpem_bundle));
+					} else { ?>
+						<h1><?php esc_attr_e('Everything WP Event Manager in', 'wp-event-manager'); ?> <b><?php esc_attr_e('#4 simple bundle.', 'wp-event-manager'); ?></b></h1>
+					<?php } ?>
 				</div>
 			</div>
 		<?php

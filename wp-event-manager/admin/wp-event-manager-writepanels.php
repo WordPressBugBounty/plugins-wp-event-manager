@@ -1388,6 +1388,10 @@ class WP_Event_Manager_Writepanels {
 					break;
 				case 'time':
 					$sanitized = sanitize_text_field( (string) $raw_value );
+					// Save in the DB time format (H:i:s), the same as the front-end form.
+					if ( '' !== $sanitized && false !== strtotime( $sanitized ) ) {
+						$sanitized = WP_Event_Manager_Date_Time::get_db_formatted_time( $sanitized );
+					}
 					update_post_meta( $post_id, $key, $sanitized );
 					break;
 

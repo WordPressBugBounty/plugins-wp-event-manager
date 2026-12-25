@@ -847,7 +847,10 @@ class WP_Event_Manager_Ajax {
 	 */
 	public function upload_file() {
 		if(!event_manager_user_can_upload_file_via_ajax()) {
-			wp_send_json_error(new WP_Error('upload', __('You must be logged in to upload files using this method.', 'wp-event-manager')));
+			$message = is_user_logged_in()
+				? __('You do not have permission to perform this action.', 'wp-event-manager')
+				: __('You must be logged in to upload files using this method.', 'wp-event-manager');
+			wp_send_json_error(new WP_Error('upload', $message));
 			return;
 		}
 
@@ -870,6 +873,8 @@ class WP_Event_Manager_Ajax {
 					if(is_wp_error($uploaded_file)) {
 						$data['files'][] = array('error' => $uploaded_file->get_error_message());
 					} else {
+						// The browser only needs the url; do not expose the absolute server path.
+						unset($uploaded_file->file);
 						$data['files'][] = $uploaded_file;
 					}
 				}

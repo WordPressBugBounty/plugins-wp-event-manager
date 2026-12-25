@@ -64,7 +64,7 @@ if (wpem_has_event_organizer_ids($event_id)) :
                                                         </div>
                                                         <!-- Organizer description-->
                                                         <div class="wpem-organizer-description"><?php 
-                                                            $wpem_content = apply_filters('wpem_the_content',$wpem_organizer->post_content);
+                                                            if(post_password_required($wpem_organizer)){ echo get_the_password_form($wpem_organizer); $wpem_content = ''; } else { $wpem_content = apply_filters('wpem_the_content',$wpem_organizer->post_content); }
                                                             if(!empty($wpem_content)){
                                                             echo wp_kses_post( $wpem_content );}?>
                                                         </div>

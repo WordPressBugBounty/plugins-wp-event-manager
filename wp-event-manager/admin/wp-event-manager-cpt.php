@@ -699,6 +699,11 @@ class WP_Event_Manager_CPT {
 			wp_die('Invalid event');
 		}
 
+		// The user must be allowed to edit (and so read) the source event.
+		if (!current_user_can('edit_post', $post_id)) {
+			wp_die('No permission or invalid request');
+		}
+
 		$new_post = array(
 			'post_title'    => $post->post_title . ' (Copy)',
 			'post_content'  => $post->post_content,

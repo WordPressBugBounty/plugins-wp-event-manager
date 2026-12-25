@@ -51,7 +51,7 @@ if($wpem_check_user_access == false && get_option('wpem_hide_data_from_guest')) 
                     <div class="wpem-organizer-description">
                         <?php 
                         if(!in_array('organizer_description', $wpem_field_to_hide)) {
-                            $wpem_content = apply_filters('wpem_the_content',$wpem_organizer->post_content);
+                            if(post_password_required($wpem_organizer)){ echo get_the_password_form($wpem_organizer); $wpem_content = ''; } else { $wpem_content = apply_filters('wpem_the_content',$wpem_organizer->post_content); }
                             if(!empty($wpem_content)){
                                 echo wp_kses_post($wpem_content);
                             }

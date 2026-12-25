@@ -138,6 +138,11 @@ class WPEM_Event_Manager_Form_Edit_Venue extends WPEM_Event_Manager_Form_Submit_
 		}
 		
 		try {
+			// "Who Can Submit Events": refuse excluded roles on the server too.
+			if(!wpem_user_role_can_submit()) {
+				throw new Exception(__('You do not have permission to perform this action.', 'wp-event-manager'));
+			}
+
 			// Get posted values
 			$values = $this->get_posted_fields();
 			// Validate required

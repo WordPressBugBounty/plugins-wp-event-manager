@@ -451,7 +451,9 @@ abstract class WP_Event_Manager_Form {
 			return '';
 		}
 
-		return $this->sanitize_posted_field( $this->post_data[ $key ] );
+		// Raw $_POST, not the wp_kses_post copy: kses deletes text like "<3 friends"; sanitize_posted_field() strips tags itself.
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput
+		return $this->sanitize_posted_field( isset( $_POST[ $key ] ) ? $_POST[ $key ] : $this->post_data[ $key ] );
 	}
 	
 	/**
@@ -548,14 +550,15 @@ abstract class WP_Event_Manager_Form {
 	// }
 	protected function get_posted_term_checklist_field($key, $field) {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Nonce verification handled at form submission level
-    if (isset($_POST['tax_input'], $_POST['tax_input'][$field['taxonomy']])) {
-        $value = $_POST['tax_input'][$field['taxonomy']];
-        if (!is_array($value)) return array(); // ✅ malformed reject
-        return array_map('absint', $value);
-    }
-    return array();
-	// phpcs:enable
-}
+		if (isset($_POST['tax_input'], $_POST['tax_input'][$field['taxonomy']])) {
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			$value = $_POST['tax_input'][$field['taxonomy']];
+			if (!is_array($value)) return array(); // ✅ malformed reject
+			return array_map('absint', $value);
+		}
+		return array();
+		// phpcs:enable
+	}
 
 
 	/**
@@ -570,9 +573,10 @@ abstract class WP_Event_Manager_Form {
 	// }
 	protected function get_posted_term_multiselect_field($key, $field) {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verification handled at form submission level
-    if (!isset($_POST[$key]) || !is_array($_POST[$key])) return array(); 
-    return array_map('absint', $_POST[$key]);
-}
+		if (!isset($_POST[$key]) || !is_array($_POST[$key])) return array(); 
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing
+		return array_map('absint', $_POST[$key]);
+	}
 
 	/**
 	 * Get posted terms for the taxonomy.
